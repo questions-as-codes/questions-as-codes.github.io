@@ -90,7 +90,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: 84px;
 }
 
 body {
@@ -111,38 +111,47 @@ a {
 }
 a:hover { text-decoration: underline; }
 
-/* Subtle scroll hairline */
+/* Scroll progress bar */
 .scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
-  height: 2px;
+  height: 2.5px;
   width: 0%;
   z-index: 120;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--cyan), var(--warm));
   transition: width 0.06s linear;
 }
 
-/* Clean Sticky Full-Width Editorial Navbar */
+/* Floating Glass Pill Navbar */
 .topbar {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 14px;
   z-index: 80;
-  background: var(--bg-glass);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  pointer-events: none;
 }
 
 .topbar-inner {
+  pointer-events: auto;
   max-width: 1080px;
   margin: 0 auto;
-  height: 58px;
-  padding: 0 24px;
+  padding: 8px 14px 8px 18px;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.09);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+[data-theme="dark"] .topbar-inner {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.30);
 }
 
 .brand {
@@ -161,21 +170,22 @@ a:hover { text-decoration: underline; }
 .brand-mark {
   width: 24px;
   height: 24px;
-  border-radius: 6px;
-  background: var(--text-strong);
+  border-radius: 7px;
+  background: linear-gradient(135deg, #2563eb 0%, #06b6d4 52%, #f97316 100%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--bg);
+  color: #ffffff;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   font-size: 13.5px;
   font-weight: 500;
 }
@@ -183,9 +193,9 @@ a:hover { text-decoration: underline; }
 .nav-links a {
   color: var(--muted);
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: 999px;
   white-space: nowrap;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition: color 0.16s ease, background-color 0.16s ease;
 }
 .nav-links a:hover,
 .nav-links a.active {
@@ -199,24 +209,25 @@ a:hover { text-decoration: underline; }
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 32px;
-  padding: 0 12px;
+  height: 34px;
+  padding: 0 13px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
   color: var(--text-strong);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .theme-btn:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-subtle);
+  transform: translateY(-1px);
+  border-color: var(--accent-bright);
+  box-shadow: 0 4px 14px var(--accent-soft);
 }
-.theme-btn svg { width: 13.5px; height: 13.5px; }
+.theme-btn svg { width: 14px; height: 14px; }
 .icon-sun, .theme-lbl-light { display: none; }
 [data-theme="dark"] .icon-sun { display: block; color: #fbbf24; }
 [data-theme="dark"] .theme-lbl-light { display: inline; }
@@ -281,7 +292,7 @@ section {
    ========================================================================== */
 .hero {
   position: relative;
-  padding: 64px 0 40px;
+  padding: 108px 0 40px;
   overflow: hidden;
   overflow: clip;
 }
@@ -1624,11 +1635,11 @@ html:has(.lightbox[open]) { overflow: hidden; }
 }
 
 @media (max-width: 640px) {
-  .topbar-inner { padding: 0 14px; }
+  .topbar { top: 8px; padding: 0 12px; }
   .metrics-strip { grid-template-columns: 1fr; }
   .metric-cell { border-right: 0; border-bottom: 1px solid var(--border); }
   .metric-cell:last-child { border-bottom: 0; }
-  .hero { padding: 40px 0 24px; }
+  .hero { padding: 88px 0 24px; }
   .hero-title { font-size: clamp(26px, 7.6vw, 38px); line-height: 1.14; }
   .container { padding-inline: 17px; }
   .hero-authors { gap: 6px 16px; font-size: 15px; }
