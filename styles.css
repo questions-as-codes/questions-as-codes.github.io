@@ -571,8 +571,8 @@ section {
 }
 
 .figure-teaser {
-  max-width: 920px;
-  margin: 48px auto 0;
+  max-width: 780px;
+  margin: 36px auto 0;
 }
 
 .figure-img-wrap {
@@ -628,7 +628,8 @@ section {
 }
 
 .abstract-prose {
-  text-align: left;
+  text-align: justify;
+  hyphens: auto;
   margin-top: 24px;
 }
 .abstract-prose p {
@@ -642,17 +643,19 @@ section {
 .contrib-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 14px;
   margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
   text-align: left;
 }
 .contrib-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 13.8px;
+  gap: 8px;
+  padding: 16px 18px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13.6px;
   line-height: 1.58;
   color: var(--text);
 }
