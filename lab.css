@@ -12,8 +12,7 @@
 }
 .lab p { margin: 0; color: var(--muted); font-size: inherit; line-height: inherit; }
 .lab strong { color: var(--ink); }
-.lab-scene, #lab-plot { display: block; width: 100%; }
-.lab-scene { max-width: 380px; margin: 0 0 12px; }
+#lab-plot { display: block; width: 100%; }
 .lab-controls, .lab-plot { min-width: 0; }
 .lab-field {
   display: grid;
@@ -56,7 +55,6 @@
 .lab-plot p { max-width: 400px; margin: 14px auto 0; font-size: 14px; }
 @media (max-width: 780px) {
   .lab { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 22px 0; font-size: 14px; }
-  .lab-scene { margin-inline: auto; }
   .lab-actions button { min-height: 42px; padding-inline: 10px; }
   .lab-field input { height: 36px; }
   .lab-feedback { min-height: 88px; }

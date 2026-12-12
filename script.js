@@ -1,49 +1,9 @@
-// The title is flanked by two point grids on curved surfaces. Render only on resize.
-function drawMesh() {
-  const canvas = document.querySelector('#mesh');
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-  if (!width || !height) return;
-  const scale = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = width * scale;
-  canvas.height = height * scale;
-  const ctx = canvas.getContext('2d');
-  ctx.scale(scale, scale);
-  const dark = document.documentElement.dataset.theme === 'dark';
-  const reach = Math.min(610, width * (width < 700 ? .27 : .34));
-  ctx.fillStyle = dark ? '#82b0ff' : '#3670de';
-  for (const side of [0,1]) {
-    ctx.save();
-    if (side) { ctx.translate(width,0); ctx.scale(-1,1); }
-    const cols = Math.ceil(reach / 10);
-    for (let i=0; i<=cols; i++) {
-      const u = i / cols;
-      for (let j=0; j<36; j++) {
-        const v = j / 35;
-        const x = reach * (u - .16*v);
-        const y = height * (.42 + .13 * Math.sin((u+.29*v)*5.5 - (side ? 1.5 : .4))
-          + (v-.5)*(.54 + .26*Math.cos(6*u + 1)) + .12*u);
-        const fade = Math.pow(1-u,1.55) * Math.sin(v*Math.PI);
-        ctx.globalAlpha = fade * (width < 1024 ? .38 : .81);
-        ctx.beginPath();
-        ctx.arc(x,y,1.1 + .68*(1-u),0,2*Math.PI);
-        ctx.fill();
-      }
-    }
-    ctx.restore();
-  }
-}
-new ResizeObserver(drawMesh).observe(document.querySelector('#mesh'));
-
-
 // Keep a theme preference specific to this edition of the project page.
 const root = document.documentElement;
 const theme = document.getElementById('theme-toggle');
 function syncTheme() {
   const dark = root.dataset.theme === 'dark';
   theme.setAttribute('aria-pressed', String(dark));
-  document.querySelector('meta[name=theme-color]').content = dark ? '#101723' : '#ffffff';
-  drawMesh();
 }
 syncTheme();
 theme.addEventListener('click', () => {

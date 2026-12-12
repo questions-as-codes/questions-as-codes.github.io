@@ -6,13 +6,13 @@
   <title>Questions as Codes: Correcting Multimodal Reasoning at Test Time (AAAI 2027)</title>
   <meta name="description" content="Question-Code Verification uses related questions to correct visual reasoning errors at test time with a frozen vision-language model. AAAI 2027 Main Technical Track." />
   <link rel="canonical" href="https://questions-as-codes.github.io/" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#081122" />
 
   <!-- OpenGraph / Twitter Social Share Card -->
   <meta property="og:site_name" content="Questions as Codes" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Questions as Codes: Correcting Multimodal Reasoning at Test Time" />
-  <meta property="og:description" content="AAAI 2027 · QCV turns repeated test-time calls into complementary visual evidence: +4.5 pp macro accuracy (16/16 improve), +2.6 pp over FLOP-matched MCTS at -33.7% latency, cutting error correlation from 0.74 to 0.13." />
+  <meta property="og:description" content="With five calls to Qwen2.5-VL-7B, Question-Code Verification corrects 27.3% of initial errors, up from 11.9% with self-consistency. AAAI 2027." />
   <meta property="og:url" content="https://questions-as-codes.github.io/" />
   <meta property="og:image" content="https://questions-as-codes.github.io/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Questions as Codes, AAAI 2027. Question-Code Verification accuracy, latency and evidence quality." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Questions as Codes (AAAI 2027)" />
-  <meta name="twitter:description" content="Training-free Question-Code Verification (QCV) for frozen VLMs: +4.5 pp accuracy, -33.7% latency vs. MCTS, error correlation 0.74 → 0.13." />
+  <meta name="twitter:description" content="With five calls to Qwen2.5-VL-7B, Question-Code Verification corrects 27.3% of initial errors, up from 11.9% with self-consistency. AAAI 2027." />
   <meta name="twitter:image" content="https://questions-as-codes.github.io/assets/og-card.png" />
 
   <meta name="citation_title" content="Questions as Codes: Correcting Multimodal Reasoning at Test Time">
@@ -36,21 +36,18 @@
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
   <link rel="stylesheet" href="lab.css">
   <script>
     try { if (localStorage.getItem('qcv-paper-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
   </script>
-  <script src="script.js?v=2" defer></script>
+  <script src="projection.js" defer></script>
+  <script src="script.js?v=3" defer></script>
   <script src="lab.js" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
     <defs>
-      <g id="wreath" fill="currentColor">
-        <path d="M19 31Q-1 23 10 5" fill="none" stroke="currentColor" stroke-width="1.2"/>
-        <path d="M8 10Q7 4 14 1Q14 7 8 10M6 14Q1 11 3 5Q7 9 6 14M6 15Q7 10 13 9Q12 14 6 15M6 21Q0 18 0 12Q5 14 6 21M7 21Q6 15 11 14Q12 17 7 21M10 26Q4 26 1 20Q6 21 10 26M11 26Q7 22 12 19Q14 22 11 26M17 30Q10 32 6 27Q12 26 17 30M17 30Q13 29 14 23Q18 25 17 30"/>
-      </g>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
       <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke-width="1"/></symbol>
       <symbol id="github" viewBox="0 0 24 24" stroke="none" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.95c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.06.79 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
@@ -67,8 +64,9 @@
       <nav aria-label="Page sections" id="nav">
         <a href="#overview">Overview</a>
         <a href="#method">Method</a>
-        <a href="#demo">Interactive demo</a>
         <a href="#results">Results</a>
+        <a href="#demo">Demo</a>
+        <a href="#video">Video</a>
         <a href="#citation">Citation</a>
       </nav>
       <div class="tools">
@@ -83,67 +81,82 @@
     </div>
   </header>
   <main>
-    <section id="overview" class="hero" aria-labelledby="title">
-      <canvas id="mesh" aria-hidden="true"></canvas>
-      <div class="wrap">
-        <div class="venue" title="Main Technical Track">
-          <svg aria-hidden="true" viewBox="0 0 21 33"><use href="#wreath"/></svg>
-          <span>AAAI 2027</span>
-          <svg aria-hidden="true" viewBox="0 0 21 33"><use href="#wreath"/></svg>
+    <section id="overview" class="cover" aria-labelledby="title">
+      <div class="wide">
+        <div class="spread">
+          <div class="cover-story">
+            <div class="venue"><span>AAAI 2027</span> Main Technical Track</div>
+            <h1 id="title">Questions as <em>Codes</em> <span>Correcting Multimodal Reasoning at Test Time</span></h1>
+            <p class="thesis">Asking the same question again can repeat a visual error. <strong>Question-Code Verification (QCV)</strong> selects complementary questions and decodes their answers as an error-correcting code.</p>
+            <p class="result-line">With five calls to Qwen2.5-VL-7B, QCV corrects <b>27.3%</b> of initial errors, up from <b>11.9%</b> with self-consistency.</p>
+            <div class="actions">
+              <a class="button primary" href="https://openreview.net/forum?id=9WyoiiXwzI" aria-label="Paper on OpenReview" title="Read on OpenReview">
+                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8Z M14 2v6h6M8 13h8M8 17h6"/></svg>Read paper
+              </a>
+              <a class="button" href="https://github.com/ColinChan1366/Questions-as-Codes" title="Project repository · Code coming soon"><svg aria-hidden="true" class="icon"><use href="#github"/></svg>GitHub</a>
+              <a class="button" href="#video"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Video <span class="runtime">1:08</span></a>
+              <a class="button" href="#citation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 3C2 3 7 12 2 12c5 0 0 9 4.5 9m11-18C22 3 17 12 22 12c-5 0 0 9-4.5 9M10 9h4m-2 0v6"/></svg>BibTeX</a>
+            </div>
+          </div>
+          <figure id="projection" aria-label="Interactive illustration of covariance-aware decoding">
+            <canvas id="landscape" width="680" height="425" role="img" aria-describedby="metric-description" aria-label="Three peaks represent feasible answer codes. A dashed line connects the observation to the nearest code."></canvas>
+            <figcaption>
+              <div class="metric-toggle" role="group" aria-label="Compare distance measures">
+                <button type="button" data-metric="independent" aria-pressed="false">Independent errors</button>
+                <button type="button" data-metric="joint" aria-pressed="true">QCV</button>
+              </div>
+              <span id="metric-description" aria-live="polite">Each peak is a valid code. Accounting for shared errors selects B.</span>
+              <a class="figure-info" href="#decoder">Illustration of Eq. 6 <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+            </figcaption>
+          </figure>
         </div>
-        <h1 id="title">Questions as <em>Codes</em> <span>Correcting Multimodal Reasoning at Test Time</span></h1>
-        <div class="authors" aria-label="Authors">
-          <span><a href="https://colinchan1366.github.io/">Jianfeng Chen</a><sup>1</sup></span>
-          <span>Meimei Zhang<sup>2</sup></span>
-          <span><a href="https://scholar.google.com/citations?user=F5DCiFsAAAAJ&amp;hl=en">Shangqing Shi</a><sup>3</sup></span>
-          <span><a href="https://scholar.google.com/citations?user=TzSLvYYAAAAJ&amp;hl=en">Haoliang Zhang</a><sup>4</sup></span>
-          <span>Xiaoxuan Sun<sup>5</sup></span>
-          <span><a href="https://scholar.google.com/citations?user=dV05n_gAAAAJ&amp;hl=en">Xander Zhang</a><sup>6,7</sup></span>
-        </div>
-        <div class="affiliations" aria-label="Affiliations">
-          <span><sup>1</sup>Columbia University</span>
-          <span><sup>2</sup>Amazon</span>
-          <span><sup>3</sup>Southeast University</span>
-          <span><sup>4</sup>University of Oklahoma</span>
-          <span><sup>5</sup>University of Southern California</span>
-          <span><sup>6</sup>National University of Singapore</span>
-          <span><sup>7</sup>Carnegie Mellon University</span>
-        </div>
-        <div class="actions">
-          <a class="button primary" href="https://openreview.net/forum?id=9WyoiiXwzI" aria-label="Paper on OpenReview" title="Read on OpenReview">
-            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8Z M14 2v6h6M8 13h8M8 17h6"/></svg>Paper
-          </a>
-          <a class="button" href="https://github.com/ColinChan1366/Questions-as-Codes" title="Project repository · Code coming soon"><svg aria-hidden="true" class="icon"><use href="#github"/></svg>GitHub</a>
-          <a class="button" href="#video"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Video <span class="runtime">1:08</span></a>
-          <a class="button" href="#citation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 3C2 3 7 12 2 12c5 0 0 9 4.5 9m11-18C22 3 17 12 22 12c-5 0 0 9-4.5 9M10 9h4m-2 0v6"/></svg>BibTeX</a>
+        <div class="byline">
+          <div class="authors" aria-label="Authors">
+            <span><a href="https://colinchan1366.github.io/">Jianfeng Chen</a><sup>1</sup></span>
+            <span>Meimei Zhang<sup>2</sup></span>
+            <span><a href="https://scholar.google.com/citations?user=F5DCiFsAAAAJ&amp;hl=en">Shangqing Shi</a><sup>3</sup></span>
+            <span><a href="https://scholar.google.com/citations?user=TzSLvYYAAAAJ&amp;hl=en">Haoliang Zhang</a><sup>4</sup></span>
+            <span>Xiaoxuan Sun<sup>5</sup></span>
+            <span><a href="https://scholar.google.com/citations?user=dV05n_gAAAAJ&amp;hl=en">Xander Zhang</a><sup>6,7</sup></span>
+          </div>
+          <div class="affiliations" aria-label="Affiliations">
+            <span><sup>1</sup>Columbia University</span>
+            <span><sup>2</sup>Amazon</span>
+            <span><sup>3</sup>Southeast University</span>
+            <span><sup>4</sup>University of Oklahoma</span>
+            <span><sup>5</sup>University of Southern California</span>
+            <span><sup>6</sup>National University of Singapore</span>
+            <span><sup>7</sup>Carnegie Mellon University</span>
+          </div>
         </div>
       </div>
     </section>
-    <figure class="example wrap">
-      <div class="comparison">
-        <img class="scene" src="assets/riverside.svg" width="600" height="348" alt="Five blue bicycles and two orange motorcycles parked by the river.">
-        <div class="reasoning">
-          <h2>How many more bicycles than motorcycles are there?</h2>
-          <div class="route votes">
-            <h3>Self-consistency</h3>
-            <div class="steps">
-              <div class="votes-list" aria-label="Five repeated answers of two"><span>2</span><span>2</span><span>2</span><span>2</span><span>2</span></div>
-              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-              <strong aria-label="Incorrect answer 2">2 <svg class="icon" aria-hidden="true"><use href="#close"/></svg></strong>
-            </div>
-          </div>
-          <div class="route verified">
-            <h3>Question-Code Verification <span>(QCV)</span></h3>
-            <div class="steps">
-              <div class="equation"><span>5 bicycles</span> − <span>2 motorcycles</span></div>
-              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-              <strong aria-label="Correct answer 3">3 <svg class="icon" aria-hidden="true"><use href="#check"/></svg></strong>
-            </div>
-          </div>
-        </div>
+
+    <section class="wide evidence" aria-labelledby="evidence-heading">
+      <div class="evidence-head">
+        <h2 id="evidence-heading">What changes in five calls?</h2>
+        <p>Self-consistency <span>→</span> <b>QCV</b> <i></i> Frozen Qwen2.5-VL-7B</p>
       </div>
-      <figcaption>Asking the same question five times can reproduce the same error. <b>QCV</b> uses related questions to check whether the answers agree. <a href="#demo">Try this example <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></figcaption>
-    </figure>
+      <dl>
+        <div>
+          <dt>Mean error correlation</dt>
+          <dd>0.74 <svg class="icon" aria-label="to"><use href="#arrow"/></svg> <b>0.13</b></dd>
+        </div>
+        <div>
+          <dt>Effective measurements</dt>
+          <dd>1.50 <svg class="icon" aria-label="to"><use href="#arrow"/></svg> <b>4.56</b></dd>
+        </div>
+        <div>
+          <dt>Initial errors corrected</dt>
+          <dd>11.9% <svg class="icon" aria-label="to"><use href="#arrow"/></svg> <b>27.3%</b></dd>
+        </div>
+        <div>
+          <dt>Macro accuracy</dt>
+          <dd>74.8% <svg class="icon" aria-label="to"><use href="#arrow"/></svg> <b>78.4%</b></dd>
+        </div>
+      </dl>
+      <div class="evidence-note"><span>Of the initially correct answers, QCV changed 3.6% to an incorrect answer. Self-consistency changed 3.0%.</span> <a class="text-link" href="#tab-geom">Table 3 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </section>
 
     <section class="wrap section" id="abstract">
       <div class="overview-grid">
@@ -167,33 +180,30 @@
       </div>
     </section>
 
-    <section class="wrap section" id="video">
-      <div class="section-heading">
-        <h2>Video overview</h2>
-        <a class="text-link" href="assets/qcv_demo.mp4" download="Questions-as-Codes.mp4"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download MP4</a>
-      </div>
-      <div class="film">
-        <video id="qcv-video" controls playsinline preload="metadata" width="1600" height="900" poster="assets/video-poster.png" aria-label="Questions as Codes research overview">
-          <source src="assets/qcv_demo.mp4" type="video/mp4">
-          <track kind="captions" src="assets/qcv_demo.vtt" srclang="en" label="English">
-          <a href="assets/qcv_demo.mp4">Download the 68-second overview</a>
-        </video>
-        <div class="chapters" aria-label="Video chapters">
-          <button type="button" data-seek="0"><time>0:00</time> Overview</button>
-          <button type="button" data-seek="8.07"><time>0:08</time> Correlated errors</button>
-          <button type="button" data-seek="25.33"><time>0:25</time> QCV projection</button>
-          <button type="button" data-seek="45.08"><time>0:45</time> Results</button>
-        </div>
-      </div>
-    </section>
-
     <section class="wrap section" id="method">
-      <h2>Method</h2>
-      <p class="lead">QCV treats the answers to related questions as an error-correcting code. If the model counts five bicycles and two motorcycles, the only consistent difference is three. The full method weighs the uncertainty in each answer and accounts for errors that questions share.</p>
+      <div class="eyebrow">Method</div>
+      <h2>How questions form a code</h2>
+      <p class="lead">One set of answers describes a single visual scene. Object counts constrain the answers to questions about totals and differences. Each valid combination is a codeword.</p>
+      <ol class="procedure">
+        <li><h3>Compile the checks</h3><p>A task grammar turns the target question into a pool of related questions and rules. The compiler sees the question alone.</p></li>
+        <li><h3>Select for separation</h3><p>QCV uses error covariance estimated on calibration data to choose checks that distinguish competing target answers, even when some checks fail together.</p></li>
+        <li><h3>Decode jointly</h3><p>A frozen vision-language model scores every candidate answer using one cached image encoding. QCV projects those scores onto the nearest valid codeword.</p></li>
+      </ol>
       <figure class="paper-figure fig3">
           <a class="zoom" href="assets/fig3.png" aria-label="Enlarge Figure 3. QCV pipeline from a street photograph and a counting question to a consistent difference of three"><img loading="lazy" width="2074" height="1131" src="assets/fig3.png" alt="QCV pipeline from a street photograph and a counting question to a consistent difference of three"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></a>
           <figcaption><b>Figure 3.</b> A compiler derives checks from the target question alone. QCV selects checks using calibration data, scores answers with one shared image encoding and projects the scores onto feasible answer combinations.</figcaption>
         </figure>
+      <div id="decoder">
+        <h3>Why the distance changes the answer</h3>
+        <p>Two questions that tend to fail together give less independent evidence than two unrelated checks. QCV uses the same covariance estimate to choose questions and to weigh disagreements when decoding.</p>
+        <div class="decoder-math">
+          <div><i>E</i>(<i>c</i>, <i>z</i>) = ‖<i>W</i>(<i>z</i> − <i>c</i>)‖²</div>
+          <span>Eq. 6</span>
+        </div>
+        <p>Here <i>z</i> stacks the model’s answer probabilities, <i>c</i> is a feasible codeword and <i>W</i> whitens the residuals. The decoder chooses the codeword with the lowest energy.</p>
+        <p>If the true codeword is feasible and the whitened error is smaller than half the minimum distance between different target answers, QCV recovers the correct target. This is why the selection step tries to separate competing answers.</p>
+        <p class="note">In the <a href="#projection">opening illustration</a>, three peaks represent three possible codewords. Height is proportional to exp(−<i>E</i>/2) for the closest code. Switching the distance changes the contours while the observation stays fixed. This two-dimensional example uses illustrative coordinates.</p>
+      </div>
       <details class="derivation">
         <summary>Mathematical formulation</summary>
         <div class="derivation-body">
@@ -225,88 +235,10 @@
       </details>
     </section>
 
-    <section class="wrap section" id="demo">
-      <div class="eyebrow">Interactive demo</div>
-      <h2>Can a second question correct the first answer?</h2>
-      <p class="lead">The scene has five bicycles and two motorcycles. Adjust the model’s confidence in each answer to see when a count check changes the predicted difference.</p>
-      <div class="lab">
-  <div class="lab-controls">
-    <svg class="lab-scene" viewBox="0 0 380 40" role="img" aria-label="Five bicycles and two motorcycles">
-      <defs>
-        <g id="lab-bike" stroke="var(--blue)" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="10" cy="27" r="8"/><circle cx="35" cy="27" r="8"/>
-          <path d="M10 27L18 14H31L21 27H10M21 27L16 10M12 10H19M35 27L29 6H35L36 9"/>
-        </g>
-        <g id="lab-moto" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-          <circle cx="10" cy="27" r="7" fill="none"/><circle cx="40" cy="27" r="7" fill="none"/>
-          <path d="M10 27H24L34 17M40 27L32 9H26" fill="none"/>
-          <path d="M3 14L18 17Q24 9 32 15L27 24L19 23Z M35 12L39 11V16L36 15Z" fill="var(--ink)"/>
-        </g>
-      </defs>
-      <use href="#lab-bike"/><use href="#lab-bike" x="52"/><use href="#lab-bike" x="104"/><use href="#lab-bike" x="156"/><use href="#lab-bike" x="208"/>
-      <path d="M265 4V36" stroke="var(--line)"/>
-      <use href="#lab-moto" x="276"/><use href="#lab-moto" x="331"/>
-    </svg>
-    <p><strong>Illustrative example.</strong> Assume the model knows there are two motorcycles and considers only four or five bicycles.</p>
-    <div class="lab-field">
-      <label for="lab-target">Probability of answering “3 more”</label>
-      <output for="lab-target">32%</output>
-      <input type="range" id="lab-target" min="0" max="100" value="32">
-    </div>
-    <div class="lab-field">
-      <label for="lab-count">Probability of counting 5 bicycles</label>
-      <output for="lab-count">86%</output>
-      <input type="range" id="lab-count" min="0" max="100" value="86">
-    </div>
-    <div class="lab-actions">
-      <button type="button" data-example="58">Weak check</button>
-      <button type="button" data-example="68">Tie</button>
-      <button type="button" data-example="86">
-        <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true">
-          <path d="M2 2v5h5M2 7a6 6 0 1 1 1.4 5"/>
-        </svg>Reset
-      </button>
-    </div>
-    <div class="lab-feedback" role="status" aria-atomic="true">
-      <strong id="lab-answer">Direct answer 2 → QCV 3</strong>
-      <p id="lab-why">The count check corrects the initial answer.</p>
-    </div>
-  </div>
-  <div class="lab-plot">
-    <svg id="lab-plot" viewBox="0 0 360 290" role="img" aria-label="Projection of the model’s probabilities onto the nearest consistent answer">
-      <path d="M75 26H295V246Z" fill="var(--positive)"/>
-      <path d="M75 26V246H295Z" fill="var(--wash)"/>
-      <path d="M75 26H295V246H75ZM130 26V246M185 26V246M240 26V246M75 81H295M75 136H295M75 191H295" stroke="var(--line)" fill="none"/>
-      <g text-anchor="middle" fill="var(--muted)" font-size="12">
-        <text x="75" y="264">0%</text><text x="185" y="264">50%</text><text x="295" y="264">100%</text>
-        <text x="48" y="30">100%</text><text x="48" y="140">50%</text><text x="48" y="250">0%</text>
-        <text transform="translate(16 136) rotate(-90)" font-size="13">P(5 bicycles)</text>
-        <text x="185" y="285" font-size="13">P(3 more)</text>
-      </g>
-      <path d="M75 26L295 246" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="5 4"/>
-      <g font-size="13" font-weight="600">
-        <text x="295" y="12" fill="var(--green)" text-anchor="end">5 − 2 = 3</text>
-        <text x="96" y="264" fill="var(--ink)">4 − 2 = 2</text>
-      </g>
-      <g fill="none" stroke-width="2">
-        <g id="lab-two" stroke="var(--ink)" visibility="hidden">
-          <line x2="75" y2="246"/><circle cx="75" cy="246" r="10" fill="var(--paper)"/>
-        </g>
-        <g id="lab-three" stroke="var(--green)">
-          <line x1="145.4" y1="56.8" x2="295" y2="26"/><circle cx="295" cy="26" r="10" fill="var(--paper)"/>
-        </g>
-      </g>
-      <circle cx="75" cy="246" r="5" fill="var(--ink)"/><circle cx="295" cy="26" r="5" fill="var(--green)"/>
-      <path id="lab-point" transform="translate(145.4 56.8)" d="M0-9L9 0L0 9L-9 0Z" fill="var(--blue)" stroke="white" stroke-width="1.5"/>
-    </svg>
-    <p>The blue diamond shows the two probabilities. With equal weights, QCV selects the closer endpoint. The dashed line marks a tie.</p>
-  </div>
-</div>
-    </section>
-
     <section class="wrap section" id="results">
-      <h2>Experimental results</h2>
-      <p class="lead">We evaluate QCV on CLEVR, GQA Balanced, ChartQA and AGQA-Decomp. The main comparison uses <span class="nowrap">Qwen2.5-VL-7B</span> with a budget of five calls.</p>
+      <div class="eyebrow">Results</div>
+      <h2>Accuracy, efficiency and error correction</h2>
+      <p class="lead">We evaluate on fixed subsets of CLEVR, GQA Balanced, ChartQA and AGQA-Decomp. The main comparison uses frozen <span class="nowrap">Qwen2.5-VL-7B</span> at a budget of five calls. Overall accuracy includes target-only predictions when the compiler cannot supply valid checks.</p>
       <div class="tabs" role="tablist" aria-label="Experimental results">
         <button type="button" class="tab-btn" id="btn-main" role="tab" aria-selected="true" aria-controls="tab-main" tabindex="0">Accuracy</button>
         <button type="button" class="tab-btn" id="btn-eff" role="tab" aria-selected="false" aria-controls="tab-eff" tabindex="-1">Efficiency</button>
@@ -315,7 +247,7 @@
       </div>
       <div class="tab-panel" role="tabpanel" id="tab-main" aria-labelledby="btn-main" tabindex="0">
 
-        <p class="finding">QCV reaches <b>78.4%</b> macro accuracy, up <b>4.5 points</b> from direct answers and <b>2.5 points</b> from implication projection. On LLaVA-OneVision and InternVL3, the gains over direct answers are 4.9 and 4.6 points.</p>
+        <p class="finding">QCV reaches <b>78.4%</b> macro accuracy, up <b>4.5 points</b> from target-only decoding and <b>2.5 points</b> from implication projection, the strongest non-QCV baseline. On LLaVA-OneVision and InternVL3, the gains over direct answers are 4.9 and 4.6 points.</p>
         <figure id="gain-chart" hidden>
           <div class="chart-head">
             <h3>Accuracy gain by benchmark</h3>
@@ -409,7 +341,7 @@
       </div>
       <div class="tab-panel" role="tabpanel" id="tab-geom" aria-labelledby="btn-geom" tabindex="0">
 
-        <p class="finding">QCV corrects <b>27.3%</b> of initially wrong answers, compared with 11.9% for self-consistency. It changes <b>3.6%</b> of initially correct answers to an incorrect answer.</p>
+        <p class="finding">QCV corrects <b>27.3%</b> of initially wrong answers, compared with 11.9% for self-consistency. It changes <b>3.6%</b> of initially correct answers to an incorrect answer. With coverage held at 89.7%, modeling cross-question covariance raises accuracy from 77.5% for Diagonal-QCV to 78.4% for QCV.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Table 3. Answer revision and error dependence"><table class="paper-table">
               <caption>Table 3. Answer revision and error dependence</caption>
               <thead>
@@ -460,6 +392,91 @@
           <figcaption><b>Figure 5.</b> As the budget grows from three to nine calls, the QCV correction rate increases from 22.8% to 32.5%.</figcaption>
         </figure>
           <p class="note">Across 480 settings, correction rates correlate positively with evidence survival (Spearman’s ρ = 0.765) and effective budget (0.612), and negatively with mean error correlation (−0.673).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="demo">
+      <div class="eyebrow">Interactive demo</div>
+      <h2>Can a second question correct the first answer?</h2>
+      <p class="lead">How many more bicycles than motorcycles are there in the scene from Figure 3? Change the model’s confidence in each answer to see when a count check can repair a mistaken difference.</p>
+      <figure class="demo-scene"><img loading="lazy" src="assets/riverside.svg" width="600" height="348" alt="Five bicycles and two motorcycles by the river."><figcaption>Illustration of the counting task in Figure 3. Five bicycles and two motorcycles imply a difference of three.</figcaption></figure>
+      <div class="lab">
+  <div class="lab-controls">
+
+    <p><strong>Illustrative example.</strong> Assume the model knows there are two motorcycles and considers only four or five bicycles.</p>
+    <div class="lab-field">
+      <label for="lab-target">Probability of answering “3 more”</label>
+      <output for="lab-target">32%</output>
+      <input type="range" id="lab-target" min="0" max="100" value="32">
+    </div>
+    <div class="lab-field">
+      <label for="lab-count">Probability of counting 5 bicycles</label>
+      <output for="lab-count">86%</output>
+      <input type="range" id="lab-count" min="0" max="100" value="86">
+    </div>
+    <div class="lab-actions">
+      <button type="button" data-example="58">Weak check</button>
+      <button type="button" data-example="68">Tie</button>
+      <button type="button" data-example="86">
+        <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 2v5h5M2 7a6 6 0 1 1 1.4 5"/>
+        </svg>Reset
+      </button>
+    </div>
+    <div class="lab-feedback" role="status" aria-atomic="true">
+      <strong id="lab-answer">Direct answer 2 → QCV 3</strong>
+      <p id="lab-why">The count check corrects the initial answer.</p>
+    </div>
+  </div>
+  <div class="lab-plot">
+    <svg id="lab-plot" viewBox="0 0 360 290" role="img" aria-label="Projection of the model’s probabilities onto the nearest consistent answer">
+      <path d="M75 26H295V246Z" fill="var(--positive)"/>
+      <path d="M75 26V246H295Z" fill="var(--wash)"/>
+      <path d="M75 26H295V246H75ZM130 26V246M185 26V246M240 26V246M75 81H295M75 136H295M75 191H295" stroke="var(--line)" fill="none"/>
+      <g text-anchor="middle" fill="var(--muted)" font-size="12">
+        <text x="75" y="264">0%</text><text x="185" y="264">50%</text><text x="295" y="264">100%</text>
+        <text x="48" y="30">100%</text><text x="48" y="140">50%</text><text x="48" y="250">0%</text>
+        <text transform="translate(16 136) rotate(-90)" font-size="13">P(5 bicycles)</text>
+        <text x="185" y="285" font-size="13">P(3 more)</text>
+      </g>
+      <path d="M75 26L295 246" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <g font-size="13" font-weight="600">
+        <text x="295" y="12" fill="var(--green)" text-anchor="end">5 − 2 = 3</text>
+        <text x="96" y="264" fill="var(--ink)">4 − 2 = 2</text>
+      </g>
+      <g fill="none" stroke-width="2">
+        <g id="lab-two" stroke="var(--ink)" visibility="hidden">
+          <line x2="75" y2="246"/><circle cx="75" cy="246" r="10" fill="var(--paper)"/>
+        </g>
+        <g id="lab-three" stroke="var(--green)">
+          <line x1="145.4" y1="56.8" x2="295" y2="26"/><circle cx="295" cy="26" r="10" fill="var(--paper)"/>
+        </g>
+      </g>
+      <circle cx="75" cy="246" r="5" fill="var(--ink)"/><circle cx="295" cy="26" r="5" fill="var(--green)"/>
+      <path id="lab-point" transform="translate(145.4 56.8)" d="M0-9L9 0L0 9L-9 0Z" fill="var(--blue)" stroke="white" stroke-width="1.5"/>
+    </svg>
+    <p>The blue diamond shows the two probabilities. With equal weights, QCV selects the closer endpoint. The dashed line marks a tie.</p>
+  </div>
+</div>
+    </section>
+
+    <section class="wrap section" id="video">
+      <div class="section-heading">
+        <h2>Video overview</h2>
+        <a class="text-link" href="assets/qcv_demo.mp4" download="Questions-as-Codes.mp4"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download MP4</a>
+      </div>
+      <div class="film">
+        <video id="qcv-video" controls playsinline preload="metadata" width="1600" height="900" poster="assets/video-poster.png" aria-label="Questions as Codes research overview">
+          <source src="assets/qcv_demo.mp4" type="video/mp4">
+          <track kind="captions" src="assets/qcv_demo.vtt" srclang="en" label="English">
+          <a href="assets/qcv_demo.mp4">Download the 68-second overview</a>
+        </video>
+        <div class="chapters" aria-label="Video chapters">
+          <button type="button" data-seek="0"><time>0:00</time> Overview</button>
+          <button type="button" data-seek="8.07"><time>0:08</time> Correlated errors</button>
+          <button type="button" data-seek="25.33"><time>0:25</time> QCV projection</button>
+          <button type="button" data-seek="45.08"><time>0:45</time> Results</button>
         </div>
       </div>
     </section>
