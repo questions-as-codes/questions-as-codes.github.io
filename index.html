@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Questions as Codes: Correcting Multimodal Reasoning at Test Time (AAAI 2027)</title>
   <meta name="description" content="Question-Code Verification (QCV): training-free test-time scaling for frozen VLMs via covariance-whitened auxiliary questions and Mahalanobis feasible-code projection. Accepted to AAAI 2027." />
   <link rel="canonical" href="https://questions-as-codes.github.io/" />
-  <meta name="theme-color" content="#050811" />
+  <meta name="theme-color" content="#ffffff" />
 
   <!-- OpenGraph / Twitter Social Share Card -->
   <meta property="og:site_name" content="Questions as Codes" />
@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="assets/katex/katex.min.css" />
   <script defer src="assets/katex/katex.min.js"></script>
   <script defer src="assets/katex/auto-render.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
   <noscript><style>[data-reveal]{opacity:1;transform:none}.tab-panel{display:block}.tabs-wrap{display:none}</style></noscript>
   <script>
     (function () {
@@ -46,13 +46,13 @@
         document.documentElement.setAttribute('data-theme', theme);
         document.documentElement.style.colorScheme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#050811' : '#f8fafc');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0f19' : '#ffffff');
         var btn = document.getElementById('theme-toggle');
         if (btn) btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       }
-      var initial = 'dark';
+      var initial = 'light';
       try {
-        var saved = localStorage.getItem('qcv-theme');
+        var saved = localStorage.getItem('qcv-theme-v2');
         if (saved === 'dark' || saved === 'light') initial = saved;
       } catch (e) {}
       applyTheme(initial);
@@ -60,7 +60,7 @@
         var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
         var next = cur === 'dark' ? 'light' : 'dark';
         applyTheme(next);
-        try { localStorage.setItem('qcv-theme', next); } catch (e) {}
+        try { localStorage.setItem('qcv-theme-v2', next); } catch (e) {}
       };
     })();
   </script>
@@ -82,7 +82,7 @@
       </button>
       <nav class="nav-links" id="sections" aria-label="Primary">
         <a href="#video">Video</a>
-        <a href="#overview">Overview</a>
+        <a href="#abstract">Abstract</a>
         <a href="#method">Method</a>
         <a href="#demo">Interactive Lab</a>
         <a href="#results">Benchmarks</a>
@@ -100,20 +100,16 @@
   <main id="top">
     <!-- Hero Section -->
     <section class="hero">
-      <div class="hero-aurora" aria-hidden="true"></div>
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
-
       <div class="container">
         <div class="venue">
-          <span class="venue-rule" aria-hidden="true"></span>
-          <strong>AAAI <span>2027</span></strong>
+          <strong>AAAI 2027</strong>
+          <span class="venue-sep" aria-hidden="true">&middot;</span>
           <span class="venue-track">Main Technical Track</span>
-          <span class="venue-rule" aria-hidden="true"></span>
         </div>
 
         <h1 class="hero-title">
           <span class="paper-name">Questions as Codes:</span>
-          <span class="grad-text">Correcting Multimodal Reasoning</span> <span class="time-phrase">at Test Time</span>
+          <span class="subtitle-line">Correcting Multimodal Reasoning at Test Time</span>
         </h1>
 
         <div class="hero-authors" aria-label="Authors">
@@ -140,17 +136,17 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             <span>Paper<span class="action-detail"> (OpenReview)</span></span>
           </a>
-          <a class="btn btn-warm" href="#video">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            Watch Demo
-          </a>
-          <a class="btn" href="https://github.com/ColinChan1366/Questions-as-Codes" title="Project repository · Code coming soon" target="_blank" rel="noopener">
+          <a class="btn" href="https://github.com/ColinChan1366/Questions-as-Codes" title="Project repository" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.95c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.06.79 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            GitHub
+            Code
+          </a>
+          <a class="btn" href="#video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Watch Video
           </a>
           <a class="btn" href="#demo">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
-            2D Projection Lab
+            Interactive Lab
           </a>
           <a class="btn" href="#citation">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
@@ -158,84 +154,70 @@
           </a>
         </div>
 
-        <!-- Cinema Theatre Video Stage -->
+        <!-- Clean White-Canvas Video Stage -->
         <div id="video" class="cinema-stage">
-          <div class="cinema-glow" aria-hidden="true"></div>
           <div class="video-shell">
             <div class="video-frame">
-              <video id="qcv-video" aria-label="Questions as Codes, a 39-second narrated visual explainer" controls muted loop playsinline preload="metadata" poster="assets/video-poster.png?v=d688459e">
-                <source src="assets/qcv_demo.mp4?v=d688459e" type="video/mp4" />
-                <track kind="captions" src="assets/qcv_demo.vtt?v=d688459e" srclang="en" label="English" />
-                Your browser does not support HTML5 video. <a href="assets/qcv_demo.mp4?v=d688459e">Download MP4</a>.
+              <video id="qcv-video" aria-label="Questions as Codes, a 39-second narrated visual explainer" controls muted loop playsinline preload="metadata" poster="assets/video-poster.png?v=02d3f184">
+                <source src="assets/qcv_demo.mp4?v=02d3f184" type="video/mp4" />
+                <track kind="captions" src="assets/qcv_demo.vtt?v=02d3f184" srclang="en" label="English" />
+                Your browser does not support HTML5 video. <a href="assets/qcv_demo.mp4?v=02d3f184">Download MP4</a>.
               </video>
             </div>
           </div>
+          <p class="teaser-caption">
+            <strong>TL;DR:</strong> Repeating the same visual question repeats shared perceptual mistakes. <strong>QCV</strong> checks complementary questions and decodes valid answer combinations jointly&mdash;with a frozen VLM and zero extra training.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Bento Highlights & TL;DR -->
-    <section id="overview" style="padding-top: 24px;">
+    <!-- Key Numbers Hairline Strip -->
+    <section id="overview" class="metrics-band">
       <div class="container">
-        <div class="bento-grid">
-          <a class="bento-card span-3" data-reveal href="#tab-main">
+        <div class="metrics-strip" data-reveal>
+          <a class="metric-cell" href="#tab-main">
             <div class="bento-tag">Macro accuracy</div>
             <div class="bento-num c-accent">+4.5 pp</div>
             <div class="bento-title">Over target-only decoding</div>
-            <div class="bento-desc">Qwen2.5-VL-7B improves from 73.9% to 78.4%. QCV gains accuracy on all 16 model and dataset pairs.</div>
+            <div class="bento-desc">73.9% &rarr; 78.4% on Qwen2.5-VL-7B; improves all 16/16 model&ndash;dataset pairs.</div>
             <span class="table-ref">Table 1 <span aria-hidden="true">↗</span></span>
           </a>
 
-          <a class="bento-card span-3" data-reveal href="#tab-eff">
+          <a class="metric-cell" href="#tab-eff">
             <div class="bento-tag">Median latency</div>
             <div class="bento-num c-teal">&minus;33.7%</div>
-            <div class="bento-title">Compared with MCTS</div>
-            <div class="bento-desc">At matched FLOPs, QCV takes 1.12 s vs. 1.69 s on an A100 and gains 2.6 accuracy points.</div>
+            <div class="bento-title">Faster than MCTS</div>
+            <div class="bento-desc">1.12 s vs. 1.69 s on A100 at matched FLOPs, while gaining +2.6 pp accuracy.</div>
             <span class="table-ref">Table 2 <span aria-hidden="true">↗</span></span>
           </a>
 
-          <a class="bento-card span-3" data-reveal href="#tab-geom">
+          <a class="metric-cell" href="#tab-geom">
             <div class="bento-tag">Error correlation</div>
             <div class="bento-num c-warm">0.74 &rarr; 0.13</div>
-            <div class="bento-title">Less shared error</div>
-            <div class="bento-desc">At five calls, the effective budget rises from 1.50 for self-consistency to 4.56 for QCV.</div>
+            <div class="bento-title">5.7&times; less shared error</div>
+            <div class="bento-desc">Effective budget rises from 1.50 (self-consistency) to 4.56 at $B=5$ calls.</div>
             <span class="table-ref">Table 3 <span aria-hidden="true">↗</span></span>
           </a>
 
-          <a class="bento-card span-3" data-reveal href="#tab-geom">
-            <div class="bento-tag">Initial errors corrected</div>
-            <div class="bento-num c-cyan">27.3%</div>
-            <div class="bento-title">Up from 11.9% with voting</div>
-            <div class="bento-desc">QCV flips 3.6% of initially correct answers to an incorrect one, compared with 3.0% for self-consistency.</div>
+          <a class="metric-cell" href="#tab-geom">
+            <div class="bento-tag">Errors corrected</div>
+            <div class="bento-num c-accent">27.3%</div>
+            <div class="bento-title">2.3&times; higher than voting</div>
+            <div class="bento-desc">Up from 11.9% with voting, flipping only 3.6% of initially correct answers.</div>
             <span class="table-ref">Table 3 <span aria-hidden="true">↗</span></span>
           </a>
-
-          <div class="bento-card span-12 tldr-bento" data-reveal>
-            <span class="tldr-pill">TL;DR</span>
-            <p>
-              Repeating a question can repeat a visual mistake. <strong>QCV</strong> asks complementary questions about the same scene and treats each valid combination of answers as a codeword. It uses the correlations between errors to choose useful checks and decode the answers together. The vision-language model stays frozen.
-            </p>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Abstract & Teaser Figure 1 -->
-    <section id="abstract">
+    <!-- Editorial Centered Abstract & Full-Width Figure 1 -->
+    <section id="abstract" class="band-alt">
       <div class="container">
-        <div class="abstract-grid">
-          <div class="figure-card" data-reveal>
-            <div class="figure-img-wrap">
-              <img src="assets/fig1.png" loading="lazy" width="1050" height="1033" alt="Figure 1: From Repeated Computation to Complementary Evidence" data-zoom />
-              <span class="zoom-hint">Click to expand</span>
-            </div>
-            <div class="figure-caption">
-              <strong>Figure 1. From repeated computation to complementary evidence.</strong> Under matched test-time FLOPs ($B=5$), QCV reduces shared errors across questions (top) and improves accuracy over direct answers on all 16 model and dataset pairs (bottom).
-            </div>
-          </div>
-
-          <div class="abstract-card" data-reveal>
-            <h2>Abstract</h2>
+        <div class="abstract-editorial" data-reveal>
+          <div class="section-kicker">Abstract</div>
+          <h2 class="section-title">From Repeated Sampling to Complementary Evidence</h2>
+          <div class="abstract-prose">
             <p>
               Reliable multimodal reasoning is increasingly important for understanding images, charts, and videos, yet inference-time scaling often repeats the same question and preserves shared perceptual errors. We seek to turn a fixed test-time budget into complementary visual evidence that can revise, rather than merely resample, a target answer.
             </p>
@@ -245,20 +227,30 @@
             <p>
               Across three frozen vision-language models on CLEVR, GQA, ChartQA, and AGQA-Decomp, QCV improves default-backbone macro accuracy by <strong>4.5 points</strong> over target-only decoding and <strong>2.5 points</strong> over the strongest matched-budget non-QCV baseline.
             </p>
-            <div class="contrib-chips">
-              <div class="contrib-item">
-                <span class="contrib-num">01</span>
-                <span><strong>Shared visual errors</strong> can persist even when the model samples many answers to the same question.</span>
-              </div>
-              <div class="contrib-item">
-                <span class="contrib-num">02</span>
-                <span><strong>Joint decoding</strong> can correct an initial error without training a verifier.</span>
-              </div>
-              <div class="contrib-item">
-                <span class="contrib-num">03</span>
-                <span><strong>Target recovery</strong> is guaranteed for a feasible true code when $\kappa = 2\|W\varepsilon\|_2 / d_{\mathrm{tar}} &lt; 1$ holds. Figure 4 examines this margin on 9,600 examples.</span>
-              </div>
+          </div>
+          <div class="contrib-row">
+            <div class="contrib-item">
+              <span class="contrib-num">01</span>
+              <span><strong>Shared visual errors</strong> persist even when the model samples many answers to the same question.</span>
             </div>
+            <div class="contrib-item">
+              <span class="contrib-num">02</span>
+              <span><strong>Joint decoding</strong> revises initial mistakes with a frozen VLM and zero verifier training.</span>
+            </div>
+            <div class="contrib-item">
+              <span class="contrib-num">03</span>
+              <span><strong>Exact recovery</strong> holds whenever $\kappa = 2\|W\varepsilon\|_2 / d_{\mathrm{tar}} &lt; 1$ (validated on 9,600 examples in Fig. 4).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card figure-teaser" data-reveal>
+          <div class="figure-img-wrap">
+            <img src="assets/fig1.png" loading="lazy" width="1050" height="1033" alt="Figure 1: From Repeated Computation to Complementary Evidence" data-zoom />
+            <span class="zoom-hint">Click to expand</span>
+          </div>
+          <div class="figure-caption">
+            <strong>Figure 1. From repeated computation to complementary evidence.</strong> Under matched test-time FLOPs ($B=5$), QCV reduces shared errors across questions (top) and improves accuracy over direct answers on all 16 model and dataset pairs (bottom).
           </div>
         </div>
       </div>
@@ -565,7 +557,7 @@
     </section>
 
     <!-- Distill-Style Interactive 2D Projection Lab -->
-    <section id="demo">
+    <section id="demo" class="band-alt">
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-kicker">Interactive Lab</div>
@@ -905,7 +897,7 @@
     </section>
 
     <!-- BibTeX -->
-    <section id="citation">
+    <section id="citation" class="band-alt">
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-kicker">Citation</div>

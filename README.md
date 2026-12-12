@@ -10,7 +10,7 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` in the repository root and op
 
 ## Project page
 
-The [39-second narrated visual explainer](https://questions-as-codes.github.io/#video) uses the high-resolution street photograph from Figure 3, illustrative echo-chamber votes, spotlight count checks, combination-lock codeword decoding, and the 100-mistake correction comparison from Table 3. It includes English voiceover narration, upbeat sidechain-ducked music, synced sound effects, burned-in subtitles, and a WebVTT caption track. The [2D lab](https://questions-as-codes.github.io/#demo) illustrates the counting example with simulated probabilities and diagonal weights. Its effective budget uses a simplified equal-correlation model. The [reported experiment values](https://questions-as-codes.github.io/#tab-geom) come from Table 3.
+The [39-second pure-white editorial explainer](https://questions-as-codes.github.io/#video) uses the high-resolution street photograph from Figure 3, illustrative ballot cards, optical focus lenses, a porcelain-white codeword dial, and the 100-mistake correction comparison from Table 3. It includes female English voiceover narration, warm acoustic marimba scoring, soft Foley effects, burned-in captions, and a WebVTT caption track. The [2D lab](https://questions-as-codes.github.io/#demo) illustrates the counting example with simulated probabilities and diagonal weights. Its effective budget uses a simplified equal-correlation model. The [reported experiment values](https://questions-as-codes.github.io/#tab-geom) come from Table 3.
 
 The baseline selector reads the Qwen2.5-VL-7B rows of Table 1 directly. Keep the inline BibTeX in sync with `questions-as-codes.bib`.
 
