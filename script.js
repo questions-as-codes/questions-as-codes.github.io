@@ -701,8 +701,64 @@
     if (window.renderMathInElement) {
       window.renderMathInElement(document.body, {
         delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
-        throwOnError: false
+        throwOnError: false,
+        trust: function (ctx) { return ctx.command === '\\htmlClass'; }
       });
     }
+
+    // Bidirectional Distill-style Formula <-> SVG Diagram Highlighting
+    document.querySelectorAll('.math-card').forEach(function (card) {
+      var pinned = null;
+      var chips = Array.from(card.querySelectorAll('.eq-chip[data-part]'));
+      var vizParts = Array.from(card.querySelectorAll('.viz-part[data-part]'));
+      var tokens = Array.from(card.querySelectorAll('.eq-tok'));
+
+      function tokenPart(el) {
+        for (var i = 0; i < el.classList.length; i++) {
+          var cls = el.classList[i];
+          if (cls.indexOf('eq-link-') === 0) return cls.slice(8);
+        }
+        return null;
+      }
+
+      function setActive(part) {
+        card.classList.toggle('has-active', Boolean(part));
+        chips.forEach(function (c) { c.classList.toggle('is-lit', c.dataset.part === part); });
+        vizParts.forEach(function (v) { v.classList.toggle('is-lit', v.dataset.part === part); });
+        tokens.forEach(function (tk) { tk.classList.toggle('is-lit', tokenPart(tk) === part); });
+      }
+
+      chips.forEach(function (chip) {
+        var part = chip.dataset.part;
+        chip.addEventListener('mouseenter', function () { setActive(part); });
+        chip.addEventListener('mouseleave', function () { setActive(pinned); });
+        chip.addEventListener('click', function () {
+          pinned = pinned === part ? null : part;
+          setActive(pinned);
+        });
+      });
+
+      tokens.forEach(function (tk) {
+        var part = tokenPart(tk);
+        if (!part) return;
+        tk.addEventListener('mouseenter', function () { setActive(part); });
+        tk.addEventListener('mouseleave', function () { setActive(pinned); });
+        tk.addEventListener('click', function () {
+          pinned = pinned === part ? null : part;
+          setActive(pinned);
+        });
+      });
+
+      vizParts.forEach(function (vp) {
+        var part = vp.dataset.part;
+        vp.style.cursor = 'pointer';
+        vp.addEventListener('mouseenter', function () { setActive(part); });
+        vp.addEventListener('mouseleave', function () { setActive(pinned); });
+        vp.addEventListener('click', function () {
+          pinned = pinned === part ? null : part;
+          setActive(pinned);
+        });
+      });
+    });
   });
 })();

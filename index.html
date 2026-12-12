@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="assets/katex/katex.min.css" />
   <script defer src="assets/katex/katex.min.js"></script>
   <script defer src="assets/katex/auto-render.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
   <noscript><style>[data-reveal]{opacity:1;transform:none}.tab-panel{display:block}.tabs-wrap{display:none}</style></noscript>
   <script>
     (function () {
@@ -286,47 +286,278 @@
         </div>
 
         <div class="method-grid">
-          <div class="method-card" data-reveal>
-            <span class="step-pill">01 &middot; Compilation</span>
-            <h3>Typed Questions &amp; Feasible Codes</h3>
+          <!-- CARD 01: COMPILATION -->
+          <div class="method-card math-card" data-reveal>
+            <div class="mc-top">
+              <span class="step-pill">01 &middot; Compilation</span>
+              <span class="mc-hint">Hover terms to trace</span>
+            </div>
+            <h3>Turn One Question Into a Self-Checking Codebook</h3>
             <p>
-              A task grammar maps $q_0$ to an auxiliary pool $\mathcal{P}(u)$ with canonical roles $\tau_k$, finite answer alphabets $\mathcal{Y}_{\tau_k}$, and executable Boolean constraints $g_r$, defining the feasible codebook:
+              Compile constraint-linked checks from $q_0$ alone, then filter out every logically impossible answer combination before touching the image.
             </p>
-            <div class="eq-box">
-              $$\mathcal{C}_{\bar{Q}} = \Big\{\, c_{\bar{Q}}(\mathbf{a}) : \mathbf{a} \in \prod_{q_k \in \bar{Q}} \mathcal{Y}_{\tau_k},\; g_r(\mathbf{a}) = 1\;\forall r \,\Big\}, \quad \mathcal{C}_{\bar{Q}}(y) = \{c \in \mathcal{C}_{\bar{Q}} : a_0 = y\}$$
+
+            <div class="math-viz" aria-hidden="true">
+              <svg viewBox="0 0 460 122" width="100%">
+                <defs>
+                  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="svg-fill-teal"/></marker>
+                  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="svg-fill-muted"/></marker>
+                </defs>
+                <!-- Left: Candidate Tuples -->
+                <g class="viz-part" data-part="c1-pool">
+                  <text x="64" y="16" text-anchor="middle" class="svg-kicker svg-fill-violet">ALL COMBOS ∏ 𝒴</text>
+                  <rect x="12" y="25" width="104" height="24" rx="7" class="svg-box-violet"/>
+                  <text x="64" y="41" text-anchor="middle" class="svg-mono svg-fill-strong">(2, 5, 2)</text>
+                  <rect x="12" y="55" width="104" height="24" rx="7" class="svg-box-violet"/>
+                  <text x="64" y="71" text-anchor="middle" class="svg-mono svg-fill-strong">(3, 5, 2)</text>
+                  <rect x="12" y="85" width="104" height="24" rx="7" class="svg-box-violet"/>
+                  <text x="64" y="101" text-anchor="middle" class="svg-mono svg-fill-strong">(2, 4, 2)</text>
+                </g>
+                <!-- Connectors into Gate -->
+                <path d="M116,37 L154,56" class="svg-wire-muted"/>
+                <path d="M116,67 L154,67" class="svg-wire-muted"/>
+                <path d="M116,97 L154,78" class="svg-wire-muted"/>
+                <!-- Center: Logic Gate -->
+                <g class="viz-part" data-part="c1-gate">
+                  <rect x="156" y="34" width="118" height="66" rx="14" class="svg-box-teal"/>
+                  <text x="215" y="55" text-anchor="middle" class="svg-kicker svg-fill-teal">LOGIC GATE g(a)</text>
+                  <text x="215" y="76" text-anchor="middle" class="svg-mono-lg svg-fill-strong">d = b − m</text>
+                  <text x="215" y="92" text-anchor="middle" class="svg-tiny svg-fill-muted">executable filter</text>
+                </g>
+                <!-- Reject path -->
+                <g class="viz-part" data-part="c1-gate">
+                  <path d="M274,48 C294,48 294,25 314,25" class="svg-wire-danger" stroke-dasharray="3 3"/>
+                  <rect x="318" y="13" width="128" height="24" rx="7" class="svg-box-danger"/>
+                  <text x="382" y="29" text-anchor="middle" class="svg-mono svg-fill-danger">✕ (2,5,2) rejected</text>
+                </g>
+                <!-- Pass paths into Codebook -->
+                <path d="M274,67 L314,67" class="svg-wire-teal" marker-end="url(#arr-teal)"/>
+                <path d="M274,80 C294,80 294,96 314,96" class="svg-wire-teal" marker-end="url(#arr-teal)"/>
+                <!-- Right: Valid Codebook -->
+                <g class="viz-part" data-part="c1-codebook">
+                  <rect x="318" y="47" width="130" height="66" rx="12" class="svg-box-blue"/>
+                  <text x="383" y="63" text-anchor="middle" class="svg-kicker svg-fill-blue">CODEBOOK 𝒞</text>
+                  <text x="383" y="82" text-anchor="middle" class="svg-mono svg-fill-strong">✓ (3, 5, 2)  y=3</text>
+                  <text x="383" y="101" text-anchor="middle" class="svg-mono svg-fill-strong">✓ (2, 4, 2)  y=2</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="eq-stage">
+              <div class="eq-main">
+                $$\htmlClass{eq-tok tok-blue eq-link-c1-codebook}{\mathcal{C}_{\bar{Q}}} = \Big\{\, c_{\bar{Q}}(\mathbf{a}) \;:\; \htmlClass{eq-tok tok-violet eq-link-c1-pool}{\mathbf{a} \in \prod_{q_k \in \bar{Q}} \mathcal{Y}_{\tau_k}},\;\; \htmlClass{eq-tok tok-teal eq-link-c1-gate}{g_r(\mathbf{a}) = 1\;\forall r} \,\Big\}$$
+              </div>
+              <div class="eq-sub">
+                Class partition: $\htmlClass{eq-tok tok-blue eq-link-c1-codebook}{\mathcal{C}_{\bar{Q}}(y)} = \{c \in \mathcal{C}_{\bar{Q}} : a_0 = y\}$
+              </div>
+            </div>
+
+            <div class="eq-legend" role="group" aria-label="Equation 1 terms">
+              <button type="button" class="eq-chip chip-blue" data-part="c1-codebook"><span class="chip-sym">$\mathcal{C}_{\bar{Q}}$</span><span class="chip-desc">Feasible codebook</span></button>
+              <button type="button" class="eq-chip chip-violet" data-part="c1-pool"><span class="chip-sym">$\prod \mathcal{Y}_{\tau_k}$</span><span class="chip-desc">All answer combos</span></button>
+              <button type="button" class="eq-chip chip-teal" data-part="c1-gate"><span class="chip-sym">$g_r(\mathbf{a})=1$</span><span class="chip-desc">Logic filter</span></button>
             </div>
           </div>
 
-          <div class="method-card" data-reveal>
-            <span class="step-pill">02 &middot; Calibration</span>
-            <h3>Role-Aligned Probabilistic Measurements</h3>
+          <!-- CARD 02: CALIBRATION -->
+          <div class="method-card math-card" data-reveal>
+            <div class="mc-top">
+              <span class="step-pill">02 &middot; Calibration</span>
+              <span class="mc-hint">Hover terms to trace</span>
+            </div>
+            <h3>Encode Image Once, Calibrate Every Check</h3>
             <p>
-              Each role $\tau$ fixes an answer order and frozen temperature $T_\tau$ fitted on a calibration split. The visual encoding of $I$ is computed <em>once</em> and reused across all $B$ batched full-alphabet passes:
+              Reuse a single cached vision pass across all $B$ batched queries, then scale length-normalized log-likelihoods with a frozen role temperature.
             </p>
-            <div class="eq-box">
-              $$\ell_k(a) = \frac{1}{L(a)} \sum_{t=1}^{L(a)} \log p_\theta(a_t \mid I, q_k, a_{&lt;t}), \quad p_k[a] = \frac{\exp(\ell_k(a)/T_{\tau_k})}{\sum_{b \in \mathcal{Y}_{\tau_k}} \exp(\ell_k(b)/T_{\tau_k})}$$
+
+            <div class="math-viz" aria-hidden="true">
+              <svg viewBox="0 0 460 122" width="100%">
+                <defs>
+                  <marker id="arr-blue2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="svg-fill-blue"/></marker>
+                  <marker id="arr-warm2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="svg-fill-warm"/></marker>
+                </defs>
+                <!-- Left: 1x Cached Image Encoding -->
+                <g class="viz-part" data-part="c2-score">
+                  <rect x="10" y="26" width="114" height="72" rx="12" class="svg-box-blue"/>
+                  <text x="67" y="45" text-anchor="middle" class="svg-kicker svg-fill-blue">VISION CACHE 1×</text>
+                  <text x="67" y="67" text-anchor="middle" class="svg-mono-lg svg-fill-strong">I  +  q₀, q₁, q₂</text>
+                  <text x="67" y="86" text-anchor="middle" class="svg-tiny svg-fill-muted">length-norm ℓₖ(a)</text>
+                </g>
+                <path d="M124,62 L166,62" class="svg-wire-blue" marker-end="url(#arr-blue2)"/>
+                <!-- Middle: Temperature Dial -->
+                <g class="viz-part" data-part="c2-temp">
+                  <circle cx="218" cy="62" r="40" class="svg-box-warm"/>
+                  <path d="M192,76 A29,29 0 1,1 244,76" fill="none" class="svg-wire-warm" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="218" y1="62" x2="233" y2="44" class="svg-wire-warm" stroke-width="2.6" stroke-linecap="round"/>
+                  <circle cx="218" cy="62" r="3.5" class="svg-fill-warm"/>
+                  <text x="218" y="84" text-anchor="middle" class="svg-mono svg-fill-warm">÷ T_τ</text>
+                  <text x="218" y="114" text-anchor="middle" class="svg-kicker svg-fill-warm">FROZEN TEMP</text>
+                </g>
+                <path d="M258,62 L300,62" class="svg-wire-warm" marker-end="url(#arr-warm2)"/>
+                <!-- Right: Calibrated Distribution Bars -->
+                <g class="viz-part" data-part="c2-prob">
+                  <rect x="304" y="18" width="144" height="88" rx="12" class="svg-box-teal"/>
+                  <text x="376" y="35" text-anchor="middle" class="svg-kicker svg-fill-teal">CALIBRATED pₖ[a]</text>
+                  <text x="316" y="55" class="svg-mono svg-fill-muted">b=4</text>
+                  <rect x="348" y="46" width="84" height="9" rx="4.5" class="svg-track"/>
+                  <rect x="348" y="46" width="18" height="9" rx="4.5" class="svg-fill-muted"/>
+                  <text x="316" y="74" class="svg-mono svg-fill-teal">b=5</text>
+                  <rect x="348" y="65" width="84" height="9" rx="4.5" class="svg-track"/>
+                  <rect x="348" y="65" width="68" height="9" rx="4.5" class="svg-fill-teal"/>
+                  <text x="316" y="93" class="svg-mono svg-fill-muted">b=6</text>
+                  <rect x="348" y="84" width="84" height="9" rx="4.5" class="svg-track"/>
+                  <rect x="348" y="84" width="12" height="9" rx="4.5" class="svg-fill-muted"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="eq-stage">
+              <div class="eq-main">
+                $$\htmlClass{eq-tok tok-teal eq-link-c2-prob}{p_k[a]} = \frac{\exp\!\big(\htmlClass{eq-tok tok-blue eq-link-c2-score}{\ell_k(a)} / \htmlClass{eq-tok tok-warm eq-link-c2-temp}{T_{\tau_k}}\big)}{\sum_{b \in \mathcal{Y}_{\tau_k}} \exp\!\big(\htmlClass{eq-tok tok-blue eq-link-c2-score}{\ell_k(b)} / \htmlClass{eq-tok tok-warm eq-link-c2-temp}{T_{\tau_k}}\big)}$$
+              </div>
+              <div class="eq-sub">
+                $\htmlClass{eq-tok tok-blue eq-link-c2-score}{\ell_k(a)} = \frac{1}{L(a)} \sum_{t=1}^{L(a)} \log p_\theta(a_t \mid I, q_k, a_{&lt;t})$
+              </div>
+            </div>
+
+            <div class="eq-legend" role="group" aria-label="Equation 2 terms">
+              <button type="button" class="eq-chip chip-blue" data-part="c2-score"><span class="chip-sym">$\ell_k(a)$</span><span class="chip-desc">Cached score (1× vision)</span></button>
+              <button type="button" class="eq-chip chip-warm" data-part="c2-temp"><span class="chip-sym">$T_{\tau_k}$</span><span class="chip-desc">Frozen role temp</span></button>
+              <button type="button" class="eq-chip chip-teal" data-part="c2-prob"><span class="chip-sym">$p_k[a]$</span><span class="chip-desc">Calibrated probs</span></button>
             </div>
           </div>
 
-          <div class="method-card" data-reveal>
-            <span class="step-pill warm">03 &middot; Selection</span>
-            <h3>Covariance-Whitened Question Design</h3>
+          <!-- CARD 03: SELECTION -->
+          <div class="method-card math-card" data-reveal>
+            <div class="mc-top">
+              <span class="step-pill warm">03 &middot; Selection</span>
+              <span class="mc-hint">Hover terms to trace</span>
+            </div>
+            <h3>Whiten Shared Noise, Stretch Rival Answers Apart</h3>
             <p>
-              Using Ledoit&ndash;Wolf shrinkage $\tilde{\Sigma}_{\bar{Q}} = (1-\alpha_{\bar{Q}})S_{\bar{Q}} + \alpha_{\bar{Q}}\mu_{\bar{Q}}I$ and $W_{\bar{Q}} = \tilde{\Sigma}_{\bar{Q}}^{-1/2}$, QCV greedily selects $B-1$ auxiliaries maximizing minimum target-class separation:
+              Correlated mistakes squash distinct answers together. Covariance whitening $W_{\bar{Q}}$ un-skews the noise so greedy selection picks the widest-margin checks.
             </p>
-            <div class="eq-box">
-              $$d_{\mathrm{tar}}(\bar{Q}) = \min_{y \neq y'} \min_{\substack{c \in \mathcal{C}_{\bar{Q}}(y) \\ c' \in \mathcal{C}_{\bar{Q}}(y')}} \big\| W_{\bar{Q}}(c - c') \big\|_2, \qquad \max_{\substack{Q \subseteq \mathcal{P}(u) \\ |Q| = B-1}} d_{\mathrm{tar}}\big(\{q_0\} \cup Q\big)$$
+
+            <div class="math-viz" aria-hidden="true">
+              <svg viewBox="0 0 460 122" width="100%">
+                <defs>
+                  <marker id="arr-vio3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="svg-fill-violet"/></marker>
+                  <marker id="arr-warm3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="svg-fill-warm"/></marker>
+                </defs>
+                <!-- Left: Skewed correlated noise -->
+                <g class="viz-part" data-part="c3-diff">
+                  <rect x="10" y="16" width="150" height="94" rx="12" class="svg-box-subtle"/>
+                  <text x="85" y="31" text-anchor="middle" class="svg-kicker svg-fill-muted">RAW (ρ = 0.74)</text>
+                  <ellipse cx="68" cy="61" rx="36" ry="12" transform="rotate(-24 68 61)" class="svg-ell-blue"/>
+                  <ellipse cx="98" cy="67" rx="36" ry="12" transform="rotate(-24 98 67)" class="svg-ell-warm"/>
+                  <circle cx="68" cy="61" r="4.2" class="svg-fill-blue"/>
+                  <circle cx="98" cy="67" r="4.2" class="svg-fill-warm"/>
+                  <text x="85" y="102" text-anchor="middle" class="svg-tiny svg-fill-danger">overlapping errors</text>
+                </g>
+                <!-- Center: Whitening Transform -->
+                <g class="viz-part" data-part="c3-whiten">
+                  <path d="M168,62 L244,62" class="svg-wire-violet" stroke-width="2.4" marker-end="url(#arr-vio3)"/>
+                  <rect x="174" y="34" width="64" height="22" rx="11" class="svg-box-violet"/>
+                  <text x="206" y="49" text-anchor="middle" class="svg-mono svg-fill-violet">W = Σ̃⁻½</text>
+                  <text x="206" y="80" text-anchor="middle" class="svg-tiny svg-fill-muted">whiten</text>
+                </g>
+                <!-- Right: Clean separated circles -->
+                <g class="viz-part" data-part="c3-dtar">
+                  <rect x="254" y="16" width="196" height="94" rx="12" class="svg-box-subtle"/>
+                  <text x="352" y="32" text-anchor="middle" class="svg-kicker svg-fill-teal">WHITENED GEOMETRY</text>
+                  <circle cx="298" cy="68" r="22" class="svg-ell-blue"/>
+                  <circle cx="406" cy="68" r="22" class="svg-ell-warm"/>
+                  <circle cx="298" cy="68" r="5" class="svg-fill-blue"/>
+                  <circle cx="406" cy="68" r="5" class="svg-fill-warm"/>
+                  <text x="298" y="101" text-anchor="middle" class="svg-mono svg-fill-blue">c ∈ 𝒞(y)</text>
+                  <text x="406" y="101" text-anchor="middle" class="svg-mono svg-fill-warm">c′ ∈ 𝒞(y′)</text>
+                  <line x1="308" y1="68" x2="396" y2="68" class="svg-wire-warm" stroke-width="2.4" marker-start="url(#arr-warm3)" marker-end="url(#arr-warm3)"/>
+                  <rect x="333" y="45" width="38" height="18" rx="6" class="svg-box-warm"/>
+                  <text x="352" y="58" text-anchor="middle" class="svg-mono svg-fill-warm">d_tar</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="eq-stage">
+              <div class="eq-main">
+                $$\htmlClass{eq-tok tok-warm eq-link-c3-dtar}{d_{\mathrm{tar}}(\bar{Q})} = \min_{y \neq y'} \min_{\substack{c \in \mathcal{C}_{\bar{Q}}(y) \\ c' \in \mathcal{C}_{\bar{Q}}(y')}} \big\|\,\htmlClass{eq-tok tok-violet eq-link-c3-whiten}{W_{\bar{Q}}}\htmlClass{eq-tok tok-blue eq-link-c3-diff}{(c - c')}\,\big\|_2$$
+              </div>
+              <div class="eq-sub">
+                Pick $B\!-\!1$ checks: $\max_{|Q|=B-1} \htmlClass{eq-tok tok-warm eq-link-c3-dtar}{d_{\mathrm{tar}}(\{q_0\}\cup Q)}$ &nbsp;&middot;&nbsp; $\htmlClass{eq-tok tok-violet eq-link-c3-whiten}{W_{\bar{Q}} = \tilde{\Sigma}_{\bar{Q}}^{-1/2}}$
+              </div>
+            </div>
+
+            <div class="eq-legend" role="group" aria-label="Equation 3 terms">
+              <button type="button" class="eq-chip chip-violet" data-part="c3-whiten"><span class="chip-sym">$W_{\bar{Q}}$</span><span class="chip-desc">Covariance whitener</span></button>
+              <button type="button" class="eq-chip chip-warm" data-part="c3-dtar"><span class="chip-sym">$d_{\mathrm{tar}}$</span><span class="chip-desc">Min class gap</span></button>
+              <button type="button" class="eq-chip chip-blue" data-part="c3-diff"><span class="chip-sym">$c - c'$</span><span class="chip-desc">Rival codewords</span></button>
             </div>
           </div>
 
-          <div class="method-card" data-reveal>
-            <span class="step-pill warm">04 &middot; Decoding &amp; Condition</span>
-            <h3>Mahalanobis Projection &amp; Margin Guarantee</h3>
+          <!-- CARD 04: DECODING & MARGIN -->
+          <div class="method-card math-card" data-reveal>
+            <div class="mc-top">
+              <span class="step-pill warm">04 &middot; Decoding &amp; Guarantee</span>
+              <span class="mc-hint">Hover terms to trace</span>
+            </div>
+            <h3>Snap Inside the Half-Margin Ball &rarr; Exact Recovery</h3>
             <p>
-              In the same whitened geometry, QCV minimizes projection energy over feasible codewords. Whenever whitened residual noise stays below half the minimum separation ($\kappa = 2\|W_{\bar{Q}}\varepsilon\|_2 / d_{\mathrm{tar}} &lt; 1$), recovery is exact:
+              Project noisy VLM probabilities onto the closest valid codeword. As long as whitened noise stays inside half the class gap, recovery is guaranteed.
             </p>
-            <div class="eq-box">
-              $$\hat{y}_0 = \arg\min_{y \in \mathcal{Y}_{\tau_0}} \min_{c \in \mathcal{C}_{\bar{Q}}(y)} \big\| W_{\bar{Q}}(z_{\bar{Q}} - c) \big\|_2^2, \qquad \|W_{\bar{Q}}\varepsilon\|_2 &lt; \frac{1}{2} d_{\mathrm{tar}}(\bar{Q}) \implies \hat{y}_0 = y^\star$$
+
+            <div class="math-viz" aria-hidden="true">
+              <svg viewBox="0 0 460 122" width="100%">
+                <defs>
+                  <marker id="arr-warm4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="svg-fill-warm"/></marker>
+                </defs>
+                <!-- Safe Recovery Ball around true codeword c* -->
+                <g class="viz-part" data-part="c4-margin">
+                  <circle cx="156" cy="64" r="48" class="svg-safe-ball"/>
+                  <line x1="156" y1="64" x2="117" y2="36" class="svg-wire-teal" stroke-dasharray="3 3"/>
+                  <text x="148" y="35" text-anchor="middle" class="svg-mono svg-fill-teal">½ d_tar</text>
+                  <text x="58" y="59" text-anchor="middle" class="svg-kicker svg-fill-teal">SAFE BALL</text>
+                  <text x="58" y="74" text-anchor="middle" class="svg-tiny svg-fill-muted">κ &lt; 1 ⇒ exact</text>
+                </g>
+                <!-- Midpoint decision boundary -->
+                <line x1="258" y1="12" x2="258" y2="103" class="svg-wire-muted" stroke-dasharray="4 4"/>
+                <text x="258" y="116" text-anchor="middle" class="svg-tiny svg-fill-muted">boundary</text>
+                <!-- Rival codeword c' -->
+                <circle cx="358" cy="64" r="7" class="svg-fill-muted"/>
+                <text x="358" y="86" text-anchor="middle" class="svg-mono svg-fill-muted">c′ (wrong y′)</text>
+                <!-- True codeword c* -->
+                <g class="viz-part" data-part="c4-margin">
+                  <circle cx="156" cy="64" r="7.5" class="svg-fill-teal"/>
+                  <text x="156" y="88" text-anchor="middle" class="svg-mono svg-fill-teal">c* (true y*)</text>
+                </g>
+                <!-- Noise vector epsilon -->
+                <g class="viz-part" data-part="c4-noise">
+                  <line x1="156" y1="64" x2="196" y2="55" class="svg-wire-danger" stroke-width="2.2"/>
+                  <text x="184" y="47" text-anchor="middle" class="svg-mono svg-fill-danger">‖Wε‖</text>
+                </g>
+                <!-- Noisy observation z snapping back to c* -->
+                <g class="viz-part" data-part="c4-proj">
+                  <path d="M196,59 Q181,77 165,68" fill="none" class="svg-wire-warm" stroke-width="2.3" marker-end="url(#arr-warm4)"/>
+                  <rect x="193" y="49" width="11" height="11" rx="2" transform="rotate(45 198.5 54.5)" class="svg-fill-warm"/>
+                  <text x="215" y="59" class="svg-mono svg-fill-warm">z</text>
+                  <rect x="304" y="18" width="144" height="28" rx="14" class="svg-box-teal"/>
+                  <text x="376" y="36" text-anchor="middle" class="svg-mono svg-fill-teal">✓ snaps to ŷ₀ = y*</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="eq-stage">
+              <div class="eq-main">
+                $$\hat{y}_0 = \arg\min_{y \in \mathcal{Y}_{\tau_0}} \min_{c \in \mathcal{C}_{\bar{Q}}(y)} \htmlClass{eq-tok tok-warm eq-link-c4-proj}{\big\| W_{\bar{Q}}(z_{\bar{Q}} - c) \big\|_2^2}$$
+              </div>
+              <div class="eq-sub eq-guarantee">
+                $\htmlClass{eq-tok tok-danger eq-link-c4-noise}{\|W_{\bar{Q}}\varepsilon\|_2} &lt; \htmlClass{eq-tok tok-teal eq-link-c4-margin}{\tfrac{1}{2}\,d_{\mathrm{tar}}(\bar{Q})} \implies \htmlClass{eq-tok tok-teal eq-link-c4-margin}{\hat{y}_0 = y^\star}$
+              </div>
+            </div>
+
+            <div class="eq-legend" role="group" aria-label="Equation 4 terms">
+              <button type="button" class="eq-chip chip-warm" data-part="c4-proj"><span class="chip-sym">$\|W(z-c)\|_2^2$</span><span class="chip-desc">Mahalanobis snap</span></button>
+              <button type="button" class="eq-chip chip-danger" data-part="c4-noise"><span class="chip-sym">$\|W\varepsilon\|_2$</span><span class="chip-desc">Whitened noise</span></button>
+              <button type="button" class="eq-chip chip-teal" data-part="c4-margin"><span class="chip-sym">$\frac{1}{2}d_{\mathrm{tar}}$</span><span class="chip-desc">Exact-recovery radius</span></button>
             </div>
           </div>
         </div>
@@ -710,6 +941,6 @@
     <img id="lightbox-img" alt="" />
   </dialog>
 
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
