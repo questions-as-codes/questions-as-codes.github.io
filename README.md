@@ -8,6 +8,12 @@ Project website for *Questions as Codes: Correcting Multimodal Reasoning at Test
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` in the repository root and open [localhost](http://127.0.0.1:8000/).
 
+## Project page
+
+The worked example in `assets/riverside.svg` illustrates the counting constraint from Figure 3. The **interactive demo** uses two probabilities and two feasible endpoints with equal weights. It demonstrates how a check can change a prediction. The reported experiment values come from the tables in `index.html`, which also supply the [comparison chart](https://questions-as-codes.github.io/#results).
+
+The video and English captions are in `assets/`. The equations use native MathML. Inter and Newsreader are served locally with their SIL Open Font Licenses in `assets/fonts/`. Keep the citation in `questions-as-codes.bib` in sync with the visible BibTeX.
+
 ## Deployment
 
 GitHub Pages publishes the root of the `main` branch. The site uses static files and has no build step. The original page and its assets come from [Questions-as-Codes](https://github.com/ColinChan1366/Questions-as-Codes/tree/f1ae5d1934e948ffc9b59f809447f611eb0cc125/docs). See [LICENSE](LICENSE).
