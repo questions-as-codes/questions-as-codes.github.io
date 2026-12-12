@@ -10,11 +10,11 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` in the repository root and op
 
 ## Project page
 
-The [opening figure](https://questions-as-codes.github.io/#projection) in `projection.js` illustrates Eq. 6. The observation and three codewords stay fixed as the assumed error correlation changes. Height is proportional to `exp(−min E / 2)`. The coordinates are illustrative. The measurements below the cover compare self-consistency and QCV at five calls to frozen Qwen2.5-VL-7B, as reported in [Table 3](https://questions-as-codes.github.io/#tab-geom).
+The page keeps the original title treatment, video, interactive projection, paper figures and results tables. The [2D lab](https://questions-as-codes.github.io/#demo) illustrates the counting example with simulated probabilities and diagonal weights. Its effective budget uses a simplified equal-correlation model. The [reported experiment values](https://questions-as-codes.github.io/#tab-geom) come from Table 3.
 
-The worked example in `assets/riverside.svg` illustrates the counting constraint from Figure 3. The **interactive demo** uses two probabilities and two feasible endpoints with equal weights. It demonstrates how a check can change a prediction. The reported experiment values come from the tables in `index.html`, which also supply the [comparison chart](https://questions-as-codes.github.io/#results).
+The baseline selector reads the Qwen2.5-VL-7B rows of Table 1 directly. Keep the inline BibTeX in sync with `questions-as-codes.bib`.
 
-The video and English captions are in `assets/`. The equations use native MathML. Inter and Newsreader are served locally with their SIL Open Font Licenses in `assets/fonts/`. Keep the citation in `questions-as-codes.bib` in sync with the visible BibTeX.
+Inter, Plus Jakarta Sans and JetBrains Mono are bundled with their SIL Open Font Licenses in `assets/fonts`. The local KaTeX 0.16.22 distribution includes the auto-render extension, CSS, WOFF2 fonts and MIT license in `assets/katex`.
 
 ## Deployment
 
