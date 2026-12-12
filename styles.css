@@ -288,6 +288,7 @@ section {
   position: relative;
   padding: 108px 0 32px;
   overflow: hidden;
+  overflow: clip; /* Keep the wide background from scrolling when video controls gain focus. */
 }
 
 .hero-aurora {
@@ -593,7 +594,7 @@ section {
 .video-frame {
   border-radius: 14px;
   overflow: hidden;
-  background: #f8fafc;
+  background: #070e1c;
   border: 1px solid var(--border);
 }
 .video-frame video {
@@ -602,7 +603,7 @@ section {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: contain;
-  background: #f8fafc;
+  background: #070e1c;
 }
 
 .video-bar {

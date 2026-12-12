@@ -202,26 +202,24 @@
 
     function syncSoundUI() {
       if (!soundBtn || !soundLbl) return;
-      const isOn = !qcvVideo.muted;
+      const isOn = !qcvVideo.muted && qcvVideo.volume > 0;
       soundBtn.classList.toggle('unmuted', isOn);
       soundBtn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-      soundLbl.textContent = isOn ? 'Voiceover On' : 'Unmute Voiceover';
+      soundLbl.textContent = isOn ? 'Sound on' : 'Sound off';
     }
 
-    let userSeeked = false;
     if (!reduceMotion && !location.hash.match(/^#(overview|abstract|demo|method|results|tab-|citation)/)) {
       qcvVideo.play().catch(function () {});
     }
 
     if (soundBtn) {
       soundBtn.addEventListener('click', function () {
-        const wasMuted = qcvVideo.muted;
-        qcvVideo.muted = !wasMuted;
-        if (wasMuted) {
-          // If visitor unmutes midway through muted autoplay (without manual chapter seek), restart cleanly from 0:00
-          if (!userSeeked && qcvVideo.currentTime > 3) qcvVideo.currentTime = 0;
-          qcvVideo.volume = 0.9;
+        if (qcvVideo.muted || qcvVideo.volume === 0) {
+          if (qcvVideo.volume === 0) qcvVideo.volume = 0.9;
+          qcvVideo.muted = false;
           qcvVideo.play().catch(function () {});
+        } else {
+          qcvVideo.muted = true;
         }
         syncSoundUI();
       });
@@ -229,18 +227,22 @@
       syncSoundUI();
     }
 
+    function playFrom(seconds) {
+      qcvVideo.currentTime = seconds;
+      qcvVideo.play().catch(function () {});
+    }
+    document.querySelector('.hero-actions a[href="#video"]').addEventListener('click', function () {
+      playFrom(0);
+    });
     chapterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        userSeeked = true;
-        const sec = parseFloat(btn.getAttribute('data-seek')) || 0;
-        qcvVideo.currentTime = sec;
-        qcvVideo.play().catch(function () {});
+        playFrom(Number(btn.dataset.seek));
       });
     });
 
     qcvVideo.addEventListener('timeupdate', function () {
       const cur = qcvVideo.currentTime || 0;
-      const dur = Number.isFinite(qcvVideo.duration) ? qcvVideo.duration : 68;
+      const dur = Number.isFinite(qcvVideo.duration) ? qcvVideo.duration : Number(chapterBtns[chapterBtns.length - 1].dataset.end);
       if (timecodeEl) timecodeEl.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
       chapterBtns.forEach(function (btn) {
         const s = parseFloat(btn.getAttribute('data-seek')) || 0;

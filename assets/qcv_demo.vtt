@@ -1,38 +1,33 @@
 WEBVTT
 
-1
-00:00:00.280 --> 00:00:03.860
-Why does scaling test-time compute so often hit a wall on visual reasoning?
+00:00:00.000 --> 00:00:03.950
+[Instrumental music]
+How many more bicycles than motorcycles?
 
-2
-00:00:04.040 --> 00:00:07.722
-Meet Questions as Codes (QCV) — accepted to AAAI 2027.
+00:00:04.000 --> 00:00:06.920
+Five answers to the same question
+appear one by one. [Five clicks]
 
-3
-00:00:08.322 --> 00:00:16.538
-True scene: 5 bicycles, 2 motorcycles (d* = 3) — yet Self-Consistency repeats the same question 5 times.
+00:00:06.920 --> 00:00:08.500
+Four votes for 2. Still wrong.
 
-4
-00:00:16.718 --> 00:00:24.979
-Correlated errors (rho = 0.74) collapse 5 calls into 1.50 effective measurements — locking in y_hat = 2.
+00:00:08.500 --> 00:00:10.000
+QCV asks related questions.
 
-5
-00:00:25.579 --> 00:00:35.294
-QCV compiles constraint-linked checks (d = b - m), reusing one cached visual pass across a frozen VLM.
+00:00:10.000 --> 00:00:12.900
+How many bicycles?
+Five are marked in blue.
 
-6
-00:00:35.474 --> 00:00:44.729
-Mahalanobis projection rules out infeasible tuples and snaps onto (3, 5, 2) — recovering y_hat = 3.
+00:00:12.900 --> 00:00:14.950
+How many motorcycles?
+Two are marked in orange.
 
-7
-00:00:45.329 --> 00:00:53.040
-At matched FLOPs, QCV reaches 78.4% (+4.5 pp) — beating MCTS by +2.6 pp at 33.7% lower latency.
+00:00:14.950 --> 00:00:17.300
+Five minus two cannot equal two.
 
-8
-00:00:53.220 --> 00:01:00.367
-All 16/16 VLM-dataset pairs improve: 27.3% initial errors corrected vs. only 3.6% corrupted.
+00:00:17.300 --> 00:00:19.500
+Three bicycles remain unpaired.
 
-9
-00:01:00.967 --> 00:01:06.893
-Training-free, verifier-free, and faster than search — explore the interactive 2D projection lab below.
-
+00:00:19.500 --> 00:00:23.950
+Five calls to Qwen2.5-VL-7B correct 11.9% of
+initial errors with voting and 27.3% with QCV.
