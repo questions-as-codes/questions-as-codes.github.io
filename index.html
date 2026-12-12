@@ -83,8 +83,8 @@
       <nav class="nav-links" id="sections" aria-label="Primary">
         <a href="#video">Video</a>
         <a href="#overview">Overview</a>
-        <a href="#demo">Interactive Lab</a>
         <a href="#method">Method</a>
+        <a href="#demo">Interactive Lab</a>
         <a href="#results">Benchmarks</a>
         <a href="#citation">BibTeX</a>
       </nav>
@@ -264,6 +264,75 @@
       </div>
     </section>
 
+    <!-- Method Architecture & Equations -->
+    <section id="method">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-kicker">Architecture &amp; Theory</div>
+          <h2 class="section-title">Question-Code Verification (QCV) Pipeline</h2>
+          <p class="section-lead">
+            From a single image $I$ and target question $q_0$, QCV deterministically compiles constraint-linked checks, whitens residual covariance, reuses one cached visual encoding across $B$ passes, and projects onto feasible codes.
+          </p>
+        </div>
+
+        <div class="figure-card" data-reveal>
+          <div class="figure-img-wrap">
+            <img src="assets/fig3.png" loading="lazy" width="2074" height="1131" alt="Figure 3: QCV pipeline on a counting-difference example" data-zoom />
+            <span class="zoom-hint">Click to expand</span>
+          </div>
+          <div class="figure-caption">
+            <strong>Figure 3: QCV system architecture on a counting-difference example.</strong> The typed compiler derives constraint-linked auxiliary questions purely from $q_0$ (never seeing the image or test annotations). Offline calibration estimates a shared residual covariance matrix; QCV selects the fixed-budget subset maximizing minimum whitened separation, scores complete answer distributions with the frozen VLM, and projects onto the feasible codebook to return $\hat{y}_0 = 3$.
+          </div>
+        </div>
+
+        <div class="method-grid">
+          <div class="method-card" data-reveal>
+            <span class="step-pill">01 &middot; Compilation</span>
+            <h3>Typed Questions &amp; Feasible Codes</h3>
+            <p>
+              A task grammar maps $q_0$ to an auxiliary pool $\mathcal{P}(u)$ with canonical roles $\tau_k$, finite answer alphabets $\mathcal{Y}_{\tau_k}$, and executable Boolean constraints $g_r$, defining the feasible codebook:
+            </p>
+            <div class="eq-box">
+              $$\mathcal{C}_{\bar{Q}} = \Big\{\, c_{\bar{Q}}(\mathbf{a}) : \mathbf{a} \in \prod_{q_k \in \bar{Q}} \mathcal{Y}_{\tau_k},\; g_r(\mathbf{a}) = 1\;\forall r \,\Big\}, \quad \mathcal{C}_{\bar{Q}}(y) = \{c \in \mathcal{C}_{\bar{Q}} : a_0 = y\}$$
+            </div>
+          </div>
+
+          <div class="method-card" data-reveal>
+            <span class="step-pill">02 &middot; Calibration</span>
+            <h3>Role-Aligned Probabilistic Measurements</h3>
+            <p>
+              Each role $\tau$ fixes an answer order and frozen temperature $T_\tau$ fitted on a calibration split. The visual encoding of $I$ is computed <em>once</em> and reused across all $B$ batched full-alphabet passes:
+            </p>
+            <div class="eq-box">
+              $$\ell_k(a) = \frac{1}{L(a)} \sum_{t=1}^{L(a)} \log p_\theta(a_t \mid I, q_k, a_{&lt;t}), \quad p_k[a] = \frac{\exp(\ell_k(a)/T_{\tau_k})}{\sum_{b \in \mathcal{Y}_{\tau_k}} \exp(\ell_k(b)/T_{\tau_k})}$$
+            </div>
+          </div>
+
+          <div class="method-card" data-reveal>
+            <span class="step-pill warm">03 &middot; Selection</span>
+            <h3>Covariance-Whitened Question Design</h3>
+            <p>
+              Using Ledoit&ndash;Wolf shrinkage $\tilde{\Sigma}_{\bar{Q}} = (1-\alpha_{\bar{Q}})S_{\bar{Q}} + \alpha_{\bar{Q}}\mu_{\bar{Q}}I$ and $W_{\bar{Q}} = \tilde{\Sigma}_{\bar{Q}}^{-1/2}$, QCV greedily selects $B-1$ auxiliaries maximizing minimum target-class separation:
+            </p>
+            <div class="eq-box">
+              $$d_{\mathrm{tar}}(\bar{Q}) = \min_{y \neq y'} \min_{\substack{c \in \mathcal{C}_{\bar{Q}}(y) \\ c' \in \mathcal{C}_{\bar{Q}}(y')}} \big\| W_{\bar{Q}}(c - c') \big\|_2, \qquad \max_{\substack{Q \subseteq \mathcal{P}(u) \\ |Q| = B-1}} d_{\mathrm{tar}}\big(\{q_0\} \cup Q\big)$$
+            </div>
+          </div>
+
+          <div class="method-card" data-reveal>
+            <span class="step-pill warm">04 &middot; Decoding &amp; Condition</span>
+            <h3>Mahalanobis Projection &amp; Margin Guarantee</h3>
+            <p>
+              In the same whitened geometry, QCV minimizes projection energy over feasible codewords. Whenever whitened residual noise stays below half the minimum separation ($\kappa = 2\|W_{\bar{Q}}\varepsilon\|_2 / d_{\mathrm{tar}} &lt; 1$), recovery is exact:
+            </p>
+            <div class="eq-box">
+              $$\hat{y}_0 = \arg\min_{y \in \mathcal{Y}_{\tau_0}} \min_{c \in \mathcal{C}_{\bar{Q}}(y)} \big\| W_{\bar{Q}}(z_{\bar{Q}} - c) \big\|_2^2, \qquad \|W_{\bar{Q}}\varepsilon\|_2 &lt; \frac{1}{2} d_{\mathrm{tar}}(\bar{Q}) \implies \hat{y}_0 = y^\star$$
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Distill-Style Interactive 2D Projection Lab -->
     <section id="demo">
       <div class="container">
@@ -358,75 +427,6 @@
                 <tbody id="sim-codebook-rows"></tbody>
               </table>
               <div id="sim-verdict" aria-live="polite" class="verdict-banner ok"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Method Architecture & Equations -->
-    <section id="method">
-      <div class="container">
-        <div class="section-header" data-reveal>
-          <div class="section-kicker">Architecture &amp; Theory</div>
-          <h2 class="section-title">Question-Code Verification (QCV) Pipeline</h2>
-          <p class="section-lead">
-            From a single image $I$ and target question $q_0$, QCV deterministically compiles constraint-linked checks, whitens residual covariance, reuses one cached visual encoding across $B$ passes, and projects onto feasible codes.
-          </p>
-        </div>
-
-        <div class="figure-card" data-reveal>
-          <div class="figure-img-wrap">
-            <img src="assets/fig3.png" loading="lazy" width="2074" height="1131" alt="Figure 3: QCV pipeline on a counting-difference example" data-zoom />
-            <span class="zoom-hint">Click to expand</span>
-          </div>
-          <div class="figure-caption">
-            <strong>Figure 3: QCV system architecture on a counting-difference example.</strong> The typed compiler derives constraint-linked auxiliary questions purely from $q_0$ (never seeing the image or test annotations). Offline calibration estimates a shared residual covariance matrix; QCV selects the fixed-budget subset maximizing minimum whitened separation, scores complete answer distributions with the frozen VLM, and projects onto the feasible codebook to return $\hat{y}_0 = 3$.
-          </div>
-        </div>
-
-        <div class="method-grid">
-          <div class="method-card" data-reveal>
-            <span class="step-pill">01 &middot; Compilation</span>
-            <h3>Typed Questions &amp; Feasible Codes</h3>
-            <p>
-              A task grammar maps $q_0$ to an auxiliary pool $\mathcal{P}(u)$ with canonical roles $\tau_k$, finite answer alphabets $\mathcal{Y}_{\tau_k}$, and executable Boolean constraints $g_r$, defining the feasible codebook:
-            </p>
-            <div class="eq-box">
-              $$\mathcal{C}_{\bar{Q}} = \Big\{\, c_{\bar{Q}}(\mathbf{a}) : \mathbf{a} \in \prod_{q_k \in \bar{Q}} \mathcal{Y}_{\tau_k},\; g_r(\mathbf{a}) = 1\;\forall r \,\Big\}, \quad \mathcal{C}_{\bar{Q}}(y) = \{c \in \mathcal{C}_{\bar{Q}} : a_0 = y\}$$
-            </div>
-          </div>
-
-          <div class="method-card" data-reveal>
-            <span class="step-pill">02 &middot; Calibration</span>
-            <h3>Role-Aligned Probabilistic Measurements</h3>
-            <p>
-              Each role $\tau$ fixes an answer order and frozen temperature $T_\tau$ fitted on a calibration split. The visual encoding of $I$ is computed <em>once</em> and reused across all $B$ batched full-alphabet passes:
-            </p>
-            <div class="eq-box">
-              $$\ell_k(a) = \frac{1}{L(a)} \sum_{t=1}^{L(a)} \log p_\theta(a_t \mid I, q_k, a_{&lt;t}), \quad p_k[a] = \frac{\exp(\ell_k(a)/T_{\tau_k})}{\sum_{b \in \mathcal{Y}_{\tau_k}} \exp(\ell_k(b)/T_{\tau_k})}$$
-            </div>
-          </div>
-
-          <div class="method-card" data-reveal>
-            <span class="step-pill warm">03 &middot; Selection</span>
-            <h3>Covariance-Whitened Question Design</h3>
-            <p>
-              Using Ledoit&ndash;Wolf shrinkage $\tilde{\Sigma}_{\bar{Q}} = (1-\alpha_{\bar{Q}})S_{\bar{Q}} + \alpha_{\bar{Q}}\mu_{\bar{Q}}I$ and $W_{\bar{Q}} = \tilde{\Sigma}_{\bar{Q}}^{-1/2}$, QCV greedily selects $B-1$ auxiliaries maximizing minimum target-class separation:
-            </p>
-            <div class="eq-box">
-              $$d_{\mathrm{tar}}(\bar{Q}) = \min_{y \neq y'} \min_{\substack{c \in \mathcal{C}_{\bar{Q}}(y) \\ c' \in \mathcal{C}_{\bar{Q}}(y')}} \big\| W_{\bar{Q}}(c - c') \big\|_2, \qquad \max_{\substack{Q \subseteq \mathcal{P}(u) \\ |Q| = B-1}} d_{\mathrm{tar}}\big(\{q_0\} \cup Q\big)$$
-            </div>
-          </div>
-
-          <div class="method-card" data-reveal>
-            <span class="step-pill warm">04 &middot; Decoding &amp; Condition</span>
-            <h3>Mahalanobis Projection &amp; Margin Guarantee</h3>
-            <p>
-              In the same whitened geometry, QCV minimizes projection energy over feasible codewords. Whenever whitened residual noise stays below half the minimum separation ($\kappa = 2\|W_{\bar{Q}}\varepsilon\|_2 / d_{\mathrm{tar}} &lt; 1$), recovery is exact:
-            </p>
-            <div class="eq-box">
-              $$\hat{y}_0 = \arg\min_{y \in \mathcal{Y}_{\tau_0}} \min_{c \in \mathcal{C}_{\bar{Q}}(y)} \big\| W_{\bar{Q}}(z_{\bar{Q}} - c) \big\|_2^2, \qquad \|W_{\bar{Q}}\varepsilon\|_2 &lt; \frac{1}{2} d_{\mathrm{tar}}(\bar{Q}) \implies \hat{y}_0 = y^\star$$
             </div>
           </div>
         </div>
