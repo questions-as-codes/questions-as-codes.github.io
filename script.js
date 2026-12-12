@@ -200,12 +200,14 @@
     const soundBtn = document.getElementById('sound-toggle');
     const soundLbl = document.getElementById('sound-lbl');
 
+    let userSeeked = false;
+
     function syncSoundUI() {
       if (!soundBtn || !soundLbl) return;
       const isOn = !qcvVideo.muted && qcvVideo.volume > 0;
       soundBtn.classList.toggle('unmuted', isOn);
       soundBtn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-      soundLbl.textContent = isOn ? 'Sound on' : 'Sound off';
+      soundLbl.textContent = isOn ? 'Voice on' : 'Unmute voice';
     }
 
     if (!reduceMotion && !location.hash.match(/^#(overview|abstract|demo|method|results|tab-|citation)/)) {
@@ -215,6 +217,7 @@
     if (soundBtn) {
       soundBtn.addEventListener('click', function () {
         if (qcvVideo.muted || qcvVideo.volume === 0) {
+          if (!userSeeked && qcvVideo.currentTime > 3) qcvVideo.currentTime = 0;
           if (qcvVideo.volume === 0) qcvVideo.volume = 0.9;
           qcvVideo.muted = false;
           qcvVideo.play().catch(function () {});
@@ -232,10 +235,12 @@
       qcvVideo.play().catch(function () {});
     }
     document.querySelector('.hero-actions a[href="#video"]').addEventListener('click', function () {
+      userSeeked = false;
       playFrom(0);
     });
     chapterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
+        userSeeked = true;
         playFrom(Number(btn.dataset.seek));
       });
     });
