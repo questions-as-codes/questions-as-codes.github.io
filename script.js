@@ -185,76 +185,23 @@
     }
   }
 
-  // 6. Video Chapters & Live Timecode Sync
+  // 6. Demo Video Playback
   const qcvVideo = document.getElementById('qcv-video');
-  const timecodeEl = document.getElementById('video-timecode');
-  const chapterBtns = Array.from(document.querySelectorAll('.chapter-btn[data-seek]'));
-
-  function fmtTime(s) {
-    const m = Math.floor(s / 60);
-    const sec = Math.floor(s % 60);
-    return m + ':' + (sec < 10 ? '0' : '') + sec;
-  }
 
   if (qcvVideo) {
-    const soundBtn = document.getElementById('sound-toggle');
-    const soundLbl = document.getElementById('sound-lbl');
-
-    let userSeeked = false;
-
-    function syncSoundUI() {
-      if (!soundBtn || !soundLbl) return;
-      const isOn = !qcvVideo.muted && qcvVideo.volume > 0;
-      soundBtn.classList.toggle('unmuted', isOn);
-      soundBtn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-      soundLbl.textContent = isOn ? 'Voice on' : 'Unmute voice';
-    }
-
     if (!reduceMotion && !location.hash.match(/^#(overview|abstract|demo|method|results|tab-|citation)/)) {
       qcvVideo.play().catch(function () {});
     }
 
-    if (soundBtn) {
-      soundBtn.addEventListener('click', function () {
-        if (qcvVideo.muted || qcvVideo.volume === 0) {
-          if (!userSeeked && qcvVideo.currentTime > 3) qcvVideo.currentTime = 0;
-          if (qcvVideo.volume === 0) qcvVideo.volume = 0.9;
-          qcvVideo.muted = false;
-          qcvVideo.play().catch(function () {});
-        } else {
-          qcvVideo.muted = true;
-        }
-        syncSoundUI();
+    const watchBtn = document.querySelector('.hero-actions a[href="#video"]');
+    if (watchBtn) {
+      watchBtn.addEventListener('click', function () {
+        qcvVideo.currentTime = 0;
+        qcvVideo.muted = false;
+        qcvVideo.volume = 0.9;
+        qcvVideo.play().catch(function () {});
       });
-      qcvVideo.addEventListener('volumechange', syncSoundUI);
-      syncSoundUI();
     }
-
-    function playFrom(seconds) {
-      qcvVideo.currentTime = seconds;
-      qcvVideo.play().catch(function () {});
-    }
-    document.querySelector('.hero-actions a[href="#video"]').addEventListener('click', function () {
-      userSeeked = false;
-      playFrom(0);
-    });
-    chapterBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        userSeeked = true;
-        playFrom(Number(btn.dataset.seek));
-      });
-    });
-
-    qcvVideo.addEventListener('timeupdate', function () {
-      const cur = qcvVideo.currentTime || 0;
-      const dur = Number.isFinite(qcvVideo.duration) ? qcvVideo.duration : Number(chapterBtns[chapterBtns.length - 1].dataset.end);
-      if (timecodeEl) timecodeEl.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
-      chapterBtns.forEach(function (btn) {
-        const s = parseFloat(btn.getAttribute('data-seek')) || 0;
-        const e = parseFloat(btn.getAttribute('data-end')) || 999;
-        btn.classList.toggle('active', cur >= s && cur < e);
-      });
-    });
   }
 
   // 7. Benchmark tabs. Keep fragment links shareable, including links from the overview.

@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="assets/katex/katex.min.css" />
   <script defer src="assets/katex/katex.min.js"></script>
   <script defer src="assets/katex/auto-render.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
   <noscript><style>[data-reveal]{opacity:1;transform:none}.tab-panel{display:block}.tabs-wrap{display:none}</style></noscript>
   <script>
     (function () {
@@ -162,37 +162,12 @@
         <div id="video" class="cinema-stage">
           <div class="cinema-glow" aria-hidden="true"></div>
           <div class="video-shell">
-            <div class="video-chrome">
-              <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span><span class="movie-name">Questions as Codes &middot; </span>Narrated visual explainer</span>
-              <span id="video-timecode">0:00 / 0:39</span>
-            </div>
             <div class="video-frame">
               <video id="qcv-video" aria-label="Questions as Codes, a 39-second narrated visual explainer" controls muted loop playsinline preload="metadata" poster="assets/video-poster.png?v=d688459e">
                 <source src="assets/qcv_demo.mp4?v=d688459e" type="video/mp4" />
                 <track kind="captions" src="assets/qcv_demo.vtt?v=d688459e" srclang="en" label="English" />
                 Your browser does not support HTML5 video. <a href="assets/qcv_demo.mp4?v=d688459e">Download MP4</a>.
               </video>
-            </div>
-            <div class="video-bar">
-              <div class="chapter-pills" aria-label="Video chapters">
-                <button type="button" class="chapter-btn active" data-seek="0" data-end="4.2"><span class="ts">0:00</span>Riddle</button>
-                <button type="button" class="chapter-btn" data-seek="4.2" data-end="11.56"><span class="ts">0:04</span>Blind spot</button>
-                <button type="button" class="chapter-btn" data-seek="11.56" data-end="20.22"><span class="ts">0:12</span>Spotlights</button>
-                <button type="button" class="chapter-btn" data-seek="20.22" data-end="29.14"><span class="ts">0:20</span>Code lock</button>
-                <button type="button" class="chapter-btn" data-seek="29.14" data-end="39.5"><span class="ts">0:29</span>Results</button>
-              </div>
-              <div class="video-right-actions">
-                <button type="button" id="sound-toggle" class="sound-btn" aria-pressed="false" aria-label="Toggle voiceover and music" title="Toggle voiceover, music, and sound effects">
-                  <svg class="ico-muted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-                  <svg class="ico-unmuted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                  <span id="sound-lbl">Unmute voice</span>
-                </button>
-                <a class="download-btn" href="assets/qcv_demo.mp4?v=d688459e" download="Questions-as-Codes-AAAI2027-Demo.mp4">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  Download MP4
-                </a>
-              </div>
             </div>
           </div>
         </div>
@@ -735,6 +710,6 @@
     <img id="lightbox-img" alt="" />
   </dialog>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>
